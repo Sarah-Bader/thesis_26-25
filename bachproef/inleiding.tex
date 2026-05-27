@@ -8,21 +8,21 @@
 \section{Probleemstelling}
 \label{sec:probleemstelling}
 
-Vaak wordt een mainframe gezien als verouderde technologie die enkel gekend is uit films. Het tegengestelde is waar: mainframes zijn één van de meest geavanceerde servers die voortdurend onderhouden en gemoderniseerd worden. Mainframes zijn dan ook nog volop in gebruik. Door de betrouwbaarheid en capaciteit van een mainframe is het vooral geschikt voor grote aantallen transacties/aanvragen van gebruikers. Mainframes worden vaak gebruikt door banken, verzekeraars, luchtvaartmaatschappijen... om hun fundamentele bedrijfsprocessen te ondersteunen.
+Vaak wordt een mainframe gezien als verouderde technologie die enkel gekend is uit films. Het tegenovergestelde is echter waar. Mainframes behoren nog steeds tot de meest geavanceerde serversystemen en worden voortdurend onderhouden en gemoderniseerd. Ze zijn vandaag nog volop in gebruik.
 
-Omdat deze systemen zo fundamenteel zijn, is het onderhoud ervan van groot belang. Vaak zijn de programma's die draaien op het mainframe ook tientallen jaren oud. Een deel van deze programma's is geprogrammeerd in High Level Assembler (HLASM). Deze programmeertaal wordt vaak gekozen omdat het programma snel moet zijn en directe controle over de hardware nodig heeft. Andere programma's maken vaak gebruik van de HLASM-programma's, waardoor ze ervan afhankelijk worden. 
+Door hun betrouwbaarheid en hoge verwerkingscapaciteit zijn mainframes vooral geschikt voor het verwerken van grote aantallen transacties en gebruikersaanvragen. Daarom worden ze veel gebruikt binnen banken, verzekeringsmaatschappijen, luchtvaartmaatschappijen en andere grote organisaties om fundamentele bedrijfsprocessen te ondersteunen.
 
-Daarbij zijn deze programma's vaak minimaal gedocumenteerd of bevatten ze verouderde documentatie. Hierdoor is het moeilijk om als nieuwe mainframe developer de voorgaande code te begrijpen. 
+Omdat deze systemen zo belangrijk zijn, is het onderhoud ervan van groot belang. Veel programma's die op mainframes draaien zijn tientallen jaren oud. Een deel van deze programma's werd ontwikkeld in High Level Assembler (HLASM). Deze programmeertaal wordt gebruikt wanneer performantie en directe controle over de hardware belangrijk zijn. Andere programma's maken vaak gebruik van HLASM-programma's, waardoor ze er afhankelijk van worden.
 
-Veel bedrijven hadden het idee dat mainframes onnodig zouden worden en dat ze konden vertrouwen op “modernere” servers. In werkelijkheid groeide hun workload alleen maar en werd die te groot om op reguliere servers te runnen. Met de voortdurende modernisatie bleek het mainframe echter de beste keuze om hun bedrijfsactiviteiten verder op te vertrouwen.  
+Daarnaast zijn deze programma's vaak beperkt gedocumenteerd of bevatten ze verouderde documentatie. Hierdoor is het voor nieuwe mainframeontwikkelaars moeilijk om bestaande code te begrijpen en te onderhouden.
 
-\newpage
+Lange tijd gingen veel bedrijven ervan uit dat mainframes in de toekomst vervangen zouden worden door modernere servers. Hierdoor werd weinig geïnvesteerd in nieuw mainframe talent. In werkelijkheid bleef de workload groeien en bleek het mainframe nog steeds de meest geschikte oplossing voor veel organisaties.
 
-Met de oude mindset dat ze van het mainframe zouden weggaan, investeerden bedrijven niet in nieuw mainframe talent. Hierdoor bestaat de industrie vooral uit professionals die binnenkort met pensioen gaan. Nu het duidelijk is dat een mainframe beter in staat is om hun huidige workload te beheren, is het tekort aan junior talent een probleem. De kennis van de bedrijfsprogramma's en systemen zit dus in een generatie die de arbeidsmarkt verlaat. 
+Daardoor bestaat een groot deel van de huidige mainframe-industrie uit ervaren professionals die binnenkort met pensioen gaan. Hierdoor dreigt veel kennis over bestaande systemen en bedrijfsprogramma’s verloren te gaan.
 
-Hierdoor is er nood aan een nieuwe generatie om vooral het onderhoud van de systemen en programma's te beheren. Door het gebrek aan voldoende en bruikbare documentatie is het vaak moeilijk om als nieuwe mainframe programmeur code te begrijpen, wat het onderhouden ervan belemmert. Documentatie is dus belangrijk voor de leesbaarheid en onderhoudbaarheid van de code, waardoor minder fouten worden gemaakt.
+Er is daarom nood aan een nieuwe generatie ontwikkelaars die het onderhoud van deze systemen kan overnemen. Door het gebrek aan duidelijke documentatie is het echter vaak moeilijk voor beginnende ontwikkelaars om HLASM-code te begrijpen.
 
-Een hulpmiddel zou een visualisatietool kunnen zijn die kan dienen als documentatie. Beginners hebben vaak moeite met het begrijpen van de control flow van een programma, daarom is visualisatie van de control flow vooral handig.
+Een hulpmiddel hiervoor kan een visualisatietool zijn die dient als aanvullende documentatie. Beginnende ontwikkelaars hebben vaak moeite met het begrijpen van de control-flow van een programma. Een visuele voorstelling van deze structuur kan helpen om sneller inzicht te krijgen in de werking van de code.
 
 \section{De onderzoeksvraag}
 \label{sec:onderzoeksvraag}
@@ -34,18 +34,18 @@ Dit onderzoek is gericht op het beantwoorden van de volgende vraag:
     Hoe effectief versnellen statische analyse en Mermaid-diagrammen het leerproces van HLASM bij beginners?
 \end{quote}
 
-Binnen dit onderzoek wordt gefocust op twee aspecten: het technische en het menselijke. Er wordt gekeken naar hoe de visualisatie technisch kan geïmplementeerd worden en ook naar de effectiviteit van de visualisatie als documentatie en hulpmiddel bij het begrijpen van de control flow in HLASM.  
+Binnen dit onderzoek wordt gefocust op twee aspecten: een technisch aspect en een menselijk aspect. Er wordt gekeken naar hoe de visualisatie technisch kan worden geïmplementeerd en ook naar de effectiviteit van de visualisatie als documentatie en hulpmiddel bij het begrijpen van de control flow in HLASM.  
 
 \section{Onderzoeksdoelstelling}
 \label{sec:Onderzoeksdoelstelling}
 
-Het doel van dit onderzoek is het uitwerken van een Proof-of-Concept en een bijhorende analyse ervan. De PoC moet in staat zijn de belangrijkste onderdelen van HLASM-code om te zetten in een Mermaid.js flowchart. De focus ligt expliciet op de structuur van het programma, dus minder op de details. Het moet bijvoorbeeld weergeven waar het programma begint, waar het zich opsplitst in verschillende takken en waar het eindigt.  
+Het doel van dit onderzoek is het uitwerken van een proof-of-concept en een bijhorende analyse ervan. De PoC moet in staat zijn de belangrijkste onderdelen van HLASM-code om te zetten in een Mermaid.js flowchart. De focus ligt expliciet op de structuur van het programma, dus minder op de details. Het moet bijvoorbeeld weergeven waar het programma begint, waar de uitvoering zich opsplitst in verschillende paden en waar het programma eindigt. 
 
 Vooraleer de implementatie van start gaat, wordt onderzoek gedaan naar de bestaande technologieën die van hulp kunnen zijn. Dit onderzoek wordt uitgevoerd in de vorm van een literatuurstudie. Tijdens de literatuurstudie wordt gekeken naar het probleemdomein en het oplossingsdomein. 
 
 \newpage
 
-Binnen de literatuurstudie worden volgende vragen gesteld om het probleemdomein beter te verstaan:  
+Binnen de literatuurstudie worden volgende vragen onderzocht om het probleemdomein beter te begrijpen:
 
 \begin{itemize}
     \item Waarom is een mainframe nog steeds van belang? 
@@ -59,7 +59,6 @@ Rond het oplossingsdomein worden volgende vragen bestudeerd:
 \begin{itemize}
     \item Hoe helpt visualisatie bij het sneller begrijpen van programma's?
     \item Welke tools bestaan er al om HLASM-code te visualiseren?
-    \item Welke HLASM parsers bestaan er?
 \end{itemize}
 
 \section{Het verwachte resultaat}

@@ -1,125 +1,155 @@
 \chapter{\IfLanguageName{dutch}{Literatuurstudie}{State of the art}}%
 \label{ch:literatuurstudie}
 
-%-----------------------------
-
 \section{De mainframeindustrie}
 
-Voor een lange tijd werd beweerd dat de mainframecomputer zou uitsterven en dat grote bedrijven er afstand van zouden doen \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}. Het einde van mainframes is nog steeds niet gekomen en in sommige sectoren is er zelfs sprake van een trend om te blijven investeren in mainframes \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}.  
+Lange tijd werd beweerd dat de mainframecomputer zou uitsterven en dat grote bedrijven er afstand van zouden doen \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}. Het einde van mainframes is nog steeds niet gekomen en in sommige sectoren is er zelfs sprake van een trend om te blijven investeren in mainframes \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}.  
 
-Het onderzoek van \textcite{Sagers_Ball_Hosack_Twitchell_Wallace_2018} toont aan dat er een behoefte is aan een voortdurende werkracht met mainframe-kennis. Mainframes bekleden nog steeds een belangrijken rol in bedrijven en dat zal waarschijnlijk nog tientallen jaren zo blijven. Ook wordt vermeld dat de academische wereld niet in staat is om voldoende mensen met mainframe-kennis op te leiden. Dit komt omdat de opleidingen in het verleden zijn stopgezet. Uit het onderzoek blijkt dat het aantal nieuwe medewerkers dat de industrie nodig heeft als gevolg van pensionering, groter is dan het aantal mensen dat wordt opgeleid door de academische wereld \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}. 
+Het onderzoek van \textcite{Sagers_Ball_Hosack_Twitchell_Wallace_2018} toont aan dat er behoefte is aan een voortdurende arbeidskracht met mainframe-kennis. Mainframes bekleden nog steeds een belangrijke rol in bedrijven en dat zal waarschijnlijk nog tientallen jaren zo blijven. Ook wordt vermeld dat de academische wereld niet in staat is om voldoende mensen met mainframe-kennis op te leiden. Dit komt doordat de opleidingen in het verleden zijn stopgezet. Uit het onderzoek blijkt dat het aantal nieuwe medewerkers dat de industrie nodig heeft als gevolg van pensionering, groter is dan het aantal mensen dat wordt opgeleid door de academische wereld \autocite{Sagers_Ball_Hosack_Twitchell_Wallace_2018}. 
 
-Het onderzoek van \textcite{Sagers_Ball_Hosack_Twitchell_Wallace_2018} wordt ondersteund door recent onderzoek waarin wordt geconstateerd dat een mainframe voor grote IT-bedrijven nog steeds een belangrijke functie vervult. De mainframecomputer heeft daarbij ook nieuwe mogelijkheden gekregen die het aantrekkelijk maken voor nieuwe kopers. Het vermogen van mainframes om de fundamentele bedrijfsprocessen voor banken en verzekeringsmaatschappijen te waarborgen, samen met de nieuwe mogelijkheden die het de afgelopen jaren heeft gekregen, zorgen ervoor dat mainframes relevant blijven \autocite{shaik_2024}.
+Het onderzoek van \textcite{Sagers_Ball_Hosack_Twitchell_Wallace_2018} wordt ondersteund door recent onderzoek waarin wordt geconstateerd dat een mainframe voor grote IT-bedrijven nog steeds een belangrijke functie vervult. De mainframecomputer heeft daarbij ook nieuwe mogelijkheden gekregen die deze aantrekkelijk maken voor nieuwe kopers. Het vermogen van mainframes om de fundamentele bedrijfsprocessen voor banken en verzekeringsmaatschappijen te waarborgen, samen met de nieuwe mogelijkheden die ze de afgelopen jaren hebben gekregen, zorgt ervoor dat mainframes relevant blijven \autocite{shaik_2024}.
 
-Daarnaast wordt in het onderzoek van \textcite{waites_ketterer_2013} het punt herhaald dat de werknemers die mainframes ontwikkelen, ondersteunen en onderhouden bijna met pensioen gaan en daarmee hun waardevolle kennis verdwijnt.
-
-%\subsection{Eigen Bijdrage}
-
-%Deze studie is gericht op het verbeteren van programmacomprehensie van bestaande systemen. De focus ligt specifiek op het toegankelijk maken van bestaande HLASM-code door visualisate. Door de abstracte en vaak ongedocumenteerde aard van deze code, is het begrijpen van de logica een tijdrovend proces.
+Daarnaast wordt in het onderzoek van \textcite{waites_ketterer_2013} het punt herhaald dat de werknemers die mainframes ontwikkelen, ondersteunen en onderhouden bijna met pensioen gaan, waardoor hun waardevolle kennis verdwijnt.
 
 \section{Aanwezigheid van HLASM-code}
 
-Veel software die vandaag op mainframes draait wordt beschouwd als legacysoftware. Programma's die vaak tientallen jaren geleden ontwikkeld zijn maar nog steeds een cruciale rol spelen binnen organisaties. Legacysoftware bevat meestal een grote hoeveelheid bedrijfslogica die moeilijk te reconstrueren is wanneer het systeem volledig zou worden vervangen \autocite{sneed_verhoef_2019}. 
+Veel software die vandaag op mainframes draait wordt beschouwd als legacysoftware. Dit zijn programma’s die vaak tientallen jaren geleden ontwikkeld zijn, maar nog steeds een belangrijke rol spelen binnen organisaties \autocite{sneed_verhoef_2019}. Deze systemen bevatten veel bedrijfslogica die moeilijk opnieuw opgebouwd kan worden wanneer een volledig nieuw systeem ontwikkeld zou worden \autocite{sneed_verhoef_2019}.  
 
-Door de hoge nauwkeurigheid, flexibiliteit en efficiëntie van HLASM, blijft het een essentieël component in mainframe-omgevingen \autocite{yalamanchili_2022}. Het zorgt ervoor dat systeemontwikkelaars toegang hebben tot geheugen en het kunnen manipuleren. In hogere programmeertalen zoals COBOL, zijn deze functionaliteiten beperkt. HLASM wordt dus gebruikt binnen een context waar prestatie centraal staat, hierdoor blijft het een belangrijk component \autocite{yalamanchili_2022}. 
+Binnen deze systemen wordt nog vaak gebruikgemaakt van High Level Assembler (HLASM). Door de hoge efficiëntie en de directe controle over de hardware blijft HLASM belangrijk binnen mainframeomgevingen \autocite{yalamanchili_2022}. In tegenstelling tot hogere programmeertalen zoals COBOL laat HLASM veel meer controle toe over geheugen en processorinstructies. Daardoor wordt het vooral gebruikt in programma’s waar prestaties belangrijk zijn \autocite{yalamanchili_2022}.  
 
+\subsection{Onderhoud en modernisatie}
 
-\subsection{Onderhoud en Modernisatie}
+Het onderhouden en moderniseren van bestaande applicaties kan grote voordelen bieden \autocite{ehrman_2004}. Organisaties kunnen bestaande systemen blijven gebruiken zonder alles volledig te vervangen. Hierdoor blijven kosten lager en zijn minder nieuwe testen nodig \autocite{ehrman_2004}.  
 
-Applicaties moderniseren en onderhouden is een mogelijkheid die grote voordelen en lagere kosten kan bieden \autocite{ehrman_2004}. Het legacy-systeem kan gezien worden als een investering die je hergebruikt. Ook heeft het minder nood aan nieuwe testen, sinds de code minder wordt veranderd integenstelling tot een volledige conversie \autocite{ehrman_2004}.  
+Bij assemblerprogramma’s is program comprehension vaak moeilijk. De code bestaat uit veel kleine instructies die dicht bij de hardware werken. Daardoor is het niet eenvoudig om snel te begrijpen hoe een programma werkt \autocite{baldwin_myers_storey_coady_2009}. Extra hulpmiddelen zoals analysetools en visualisaties kunnen hierbij helpen.  
 
-Bij programmeertalen zoals assembler kan program comprehension complex zijn. De code bestaat uit elementaire instructies die direct met de hardware werken. Hierdoor is het moeilijker om de logica van het programma te identificeren zonder extra hulpmiddelen zoals analysetools of visualisaties \autocite{baldwin_myers_storey_coady_2009}.
-
-Tools kunnen helpen met het moderniseren van HLASM-applicaties \autocite{ehrman_2004}. Ze kunnen namelijk meer inzicht geven in het gedrag van applicaties. Het moderniseren van HLASM kan stapsgewijs aangepakt worden: afzonderlijke instructies, blokken
-code, procedures, modules... De organisatie kiest zelf hoe groot of klein deze stappen zijn en per stap kunnen de nodige testen uitgevoerd worden \autocite{ehrman_2004}. 
+Volgens \textcite{ehrman_2004} kunnen tools ondersteuning bieden bij het analyseren en moderniseren van HLASM-applicaties. Modernisatie kan stap voor stap gebeuren, bijvoorbeeld op niveau van instructies, codeblokken of volledige modules. Hierdoor blijft het risico beperkt en kunnen organisaties de systemen geleidelijk aanpassen \autocite{ehrman_2004}.  
 
 \subsection{Bestaande HLASM-hulpmiddelen}
 
 \subsubsection{High Level Assembler Toolkit Feature}
 
-De High Level Assembler Toolkit Feature is een IBM-product dat een set van tools bevat om het herstel en de ontwikkeling van HLASM applicaties te verbeteren, analyseren, debuggen en te onderhouden \autocite{ehrman_2001}. Hierdoor helpt het bij de modernisatie van HLASM-applicaties \autocite{ehrman_2004}.  
+De High Level Assembler Toolkit Feature is een IBM-product dat verschillende hulpmiddelen bevat voor het analyseren, debuggen en onderhouden van HLASM-applicaties \autocite{ehrman_2001}. De toolkit helpt ontwikkelaars bij het begrijpen en moderniseren van bestaande systemen \autocite{ehrman_2004}.  
 
-De tool is voornamelijk gericht op professionele mainframeontwikkelaars en vereist het gebruik van een volledige mainframeontwikkelomgeving. De proof-of-concept richt zich specifiek op het verbeteren van programmacomprehensie door middel van visuele representaties van HLASM-code.
+Deze tools zijn vooral bedoeld voor professionele mainframeontwikkelaars en vereisen een volledige mainframeomgeving. De proof-of-concept binnen deze studie richt zich meer op eenvoudige visualisatie en programmacomprehensie.
 
 \subsubsection{FermaT}
 
-FermaT is een programma dat kan worden gebruikt voor de visualisatie van HLASM-code en dat ondersteuning biedt bij het analyseren en herstructureren van bestaande programma’s. Het bestaat uit geïntegreerde tools voor programma-inzicht, migratie en herontwerp, waardoor ontwikkelaars beter zicht krijgen op complexe programma's \autocite{ward_2001}. 
+FermaT is een tool voor het analyseren, herstructureren en visualiseren van HLASM-code \autocite{ward_2001}. De tool bevat verschillende geïntegreerde hulpmiddelen waarmee ontwikkelaars beter inzicht krijgen in complexe programma’s.
 
 \begin{figure}[h]
-\centering
-\includegraphics[width=0.8\textwidth]{fme1.png}
-\caption[De FermaT Maintenance Environment (FME).]{Interface van de FermaT Maintenance Environment (FME). Links is de parse tree van het huidige programma zichtbaar, het middelste venster toont de WSL-code en rechts is de transformatiecatalogus \autocite{ward_2020}.}
-\end{figure} %
+    \centering
+    \includegraphics[width=0.8\textwidth]{fme1.png}
+    \caption[De FermaT Maintenance Environment (FME).]{Interface van de FermaT Maintenance Environment (FME). Links is de parse tree van het huidige programma zichtbaar, het middelste venster toont de WSL-code en rechts staat de transformatiecatalogus \autocite{ward_2020}.}
+\end{figure}
 
-In vergelijking met FermaT heeft de proof-of-concept een beperktere maar meer gerichte doelstelling, het visueel representeren van de control-flow van HLASM-code.
+FermaT biedt uitgebreide functionaliteiten, maar heeft een brede focus. De proof-of-concept binnen deze bachelorproef richt zich specifiek op het visualiseren van control-flow.
 
 \newpage
 
-\subsubsection{Tape-z}
+\subsubsection{Tape/Z}
 
-Tape/Z is een toolkit die werd ontworpen voor het analyseren en visualiseren van HLASM-code. Het doel van deze tool is om code overzichtelijk in kaart te brengen door middel van het parsen van instructies en het automatisch opbouwen van control-flow diagrammen die de structuur van het programma weergeven \autocite{gupta_2025}.
+Tape/Z is een toolkit voor het analyseren en visualiseren van HLASM-code \autocite{gupta_2025}. De tool kan instructies parsen en automatisch control-flowdiagrammen genereren die de structuur van het programma tonen.  
 
-Tape/Z biedt veel nuttige functionaliteiten voor het analyseren van HLASM-code, maar het gebruik van de tool vereist een technische configuratie. Dit kan een drempel vormen voor ontwikkelaars of studenten die snel een visuele representatie willen genereren.
+Hoewel Tape/Z veel mogelijkheden biedt, vereist het gebruik ervan een technische configuratie. Dit kan een drempel vormen voor studenten of ontwikkelaars die snel een eenvoudige visualisatie willen genereren.  
 
-De proof-of-concept heeft als doel om een meer toegankelijke tool te zijn. De PoC wordt een webapplicatie die HLASM-code rechtstreeks omzet naar Mermaid.js syntax. Dit maakt het mogelijk om diagrammen te bouwen met tekstuele syntax die eenvoudig aangepast en uitgebreid kan worden. Hierdoor kunnen gebruikers de gegenereerde visualisaties niet alleen bekijken, maar ook verder aanpassen.
+De proof-of-concept binnen deze studie probeert een toegankelijkere oplossing te bieden via een webapplicatie. HLASM-code wordt daarbij rechtstreeks omgezet naar Mermaid.js-syntax, waardoor diagrammen eenvoudig aangepast kunnen worden.
 
+\subsubsection{Eigen bijdrage}
 
-%https://github.com/avishek-sen-gupta/tape-z
+Deze studie focust op een lichtgewicht en toegankelijke tool die specifiek gericht is op control-flowvisualisatie. In tegenstelling tot bestaande oplossingen wordt gekozen voor een eenvoudige webgebaseerde aanpak.
 
-\subsubsection{Eigen Bijdrage}
+\section{Kosten van onderhoud}
 
-De focus van deze studie ligt op het ontwikkelen van een lichtgewicht en toegankelijke tool die specifiek gericht is op inzicht in control-flow. In tegenstelling tot bestaande oplossingen wordt gekozen voor een webgebaseerde aanpak. 
+Uit onderzoek van \textcite{xia_bao_lo_xing_hassan_li_2018} blijkt dat ontwikkelaars een groot deel van hun tijd besteden aan het begrijpen van bestaande software. In het onderzoek werden 79 ontwikkelaars uit zeven industriële projecten gevolgd. Gemiddeld besteedden zij ongeveer 58\% van hun tijd aan programmacomprehensie \autocite{xia_bao_lo_xing_hassan_li_2018}.  
 
+Het onderzoek toont ook aan dat ervaren ontwikkelaars minder tijd nodig hebben om code te begrijpen. Tijdens onderhoudsfases stijgt de tijd die nodig is voor analyse nog verder \autocite{xia_bao_lo_xing_hassan_li_2018}.  
 
-\subsection{Kosten van Onderhoud}
+\section{Moeilijkheden voor beginnende ontwikkelaars}
 
-% ----
+Assemblytalen werken op een zeer laag niveau. Ontwikkelaars moeten veel kleine stappen zelf beschrijven, wat het moeilijk maakt voor beginners. Onderzoek toont aan dat meer ervaring leidt tot een beter begrip van code \autocite{feigenspan_kästner_liebig_apel_hanenberg_2012}.  
 
-In het onderzoek van \textcite{xia_bao_lo_xing_hassan_li_2018} werd een grootschalig veldonderzoek gedaan naar hoe programmacomprehensie in de praktijk wordt uitgevoerd. Er werd gekeken naar 79 ontwikkelaars die aan 7 industriële projecten werkten. Als resultaat werd geconstateerd dat ontwikkelaars gemiddeld tot ~58\% van hun tijd besteden aan het begrijpen van programma's. Hierbij gebruiken ze vaak webbrowsers en documentatie editors. Ook werd vastgelegd dat senior ontwikkelaars minder tijd besteden aan het begrijpen van programma's en dat er meer tijd nodig voor is tijdens een onderhoudsfase \autocite{xia_bao_lo_xing_hassan_li_2018}. 
+Beginnende ontwikkelaars hebben vooral moeite met de onderdelen die de volgorde van uitvoering bepalen. Dit zijn de componenten die de control-flow van het programma definiëren \autocite{kawash_2024}. Hierdoor ontstaan vaak fouten en verwarring bij het analyseren van assemblercode \autocite{kawash_2024}.  
 
-% ----
+\subsection{Eigen bijdrage}
 
-\section{Moeilijkheden voor Beginnende Ontwikkelaars}
+Visualisatie van control-flow kan helpen om deze moeilijkheden te verminderen. Door de structuur van een programma zichtbaar te maken, wordt het eenvoudiger om de algemene werking van de code te begrijpen.
 
-Assemblytalen zijn zeer gedetailleerd, als ontwikkelaar definieer je elke kleine stap van het programma, wat ingewikkeld kan zijn voor beginners. Uit onderzoek blijkt dat naarmate de ervaring toeneemt, het gemakkelijker wordt om de functionaliteit van code te begrijpen \autocite{feigenspan_kästner_liebig_apel_hanenberg_2012}.
+\section{Grafische softwarevisualisatie}
 
-Binnen het onderwijs hebben studenten vooral moeite met de componenten die de logische volgorde van het programma bepalen. Dit zijn de componenten die de control flow van het programma definiëren. Bij het begrijpen van de control flow maken beginners vaak fouten en ervaren ze vaak verwarring \autocite{kawash_2024}. 
+In het onderzoek van \textcite{cardenas_aponte_2017} werd onderzocht hoe grafische visualisatie helpt bij het begrijpen van software. Twintig studenten namen deel aan het experiment. De helft gebruikte een visualisatietool, de andere helft niet.  
 
-\subsection{Eigen Bijdrage}
+De resultaten tonen aan dat grafische visualisatie de juistheid van antwoorden verhoogde met 21,45\% \autocite{cardenas_aponte_2017}. Er werd geen duidelijk bewijs gevonden dat de analysetijd korter werd. De studie toont wel aan dat visualisatie kan helpen bij het begrijpen van programma’s \autocite{cardenas_aponte_2017}.  
 
-Visualisatie van control-flow kan deze moeilijkheden verminderen door de structuur van programma’s zichtbaar te maken. Deze studie is specifiek om een tool te ontwikkelen die control-flow grafisch weergeeft vanuit HLASM-code.
+\subsection{Control-flowgrafieken}
 
-\section{Grafische Softwarevisualisatie}
+Een control-flowgrafiek bestaat uit knooppunten en verbindingen tussen deze knooppunten \autocite{debbabi_salcic_biglari-abhari_malik}. De knooppunten stellen codeblokken voor en de verbindingen tonen mogelijke uitvoeringspaden. Hierdoor wordt zichtbaar hoe een programma zich tijdens uitvoering kan gedragen.  
 
-%Visualisatietechnieken worden vaak gebruikt om code beter te begrijpen en worden ook erkend als technieken die sneller en meer inzicht geven in codefunctionaliteiten. Visualisaties worden vaak gebruikt om de structuur van code te representeren \autocite{storey_2005}. Bij assemblytalen kan visualisatie vooral helpen, aangezien de code vaak is opgebouwd uit zeer gedetailleerde instructies en kan worden gegroepeerd in componenten \autocite{baldwin_myers_storey_coady_2009}.
-
-In het onderzoek van \textcite{cardenas_aponte_2017} werd een gecontroleerd experiment uitgevoerd om de impact van het gebruik van grafische visualisatietechnieken bij het begrijpen van software vast te leggen. Hiervoor werden tajen uitgevoerd door 20 studenten, de helft gebruike een visualisatietool, de andere helft niet. Er werd beordeeld op de voltooiingstijd en de nauwkeurigheid van de antwoorden. 
-
-Uit het onderzoek werd geconcludeerd dat het gebruik van garfische visualisatie de juistheid verhoogt met 21,45\%. Er was geen bewijs dat er een vermindering was van voltooiingstijd. Grafische visualisatietechnieken kunnen dus bijdragen aan het begrijpen van programma's \autocite{cardenas_aponte_2017}.  
-
-\subsection{Control-Flow Grafieken}
-
-Een control-flow grafiek heeft knooppunten die overeenkomen met basisblokken code met elk een gerichte rand die een mogelijke controlestroom tussen twee knooppunten aangeeft \autocite{debbabi_salcic_biglari-abhari_malik}. Hierdoor is het mogelijk om alle uitvoeringspaden van een programma te analyseren. Ze zijn vooral heel nuttig voor statische analyse en om inzicht te verkrijgen in de structuur van een programma \autocite{debbabi_salcic_biglari-abhari_malik}. 
-
-%\subsection{HLASM visualisatie}
-%Het onderzoek van \textcite{baldwin_myers_storey_coady_2009} 
+Control-flowgrafieken worden vaak gebruikt binnen statische analyse en softwarevisualisatie omdat ze helpen bij het begrijpen van de structuur van programma’s \autocite{debbabi_salcic_biglari-abhari_malik}.  
 
 \subsection{Mermaid.js}
 
-Mermaid.js is een open-source tool waarmee diagrammen en flowcharts worden opgesteld vanuit tekst. Het heeft een simpele syntax die het makkelijk maakt om visualisaties te maken. De tool wordt gebruikt voor documentatie, code-review en visuele uitleg \autocite{sveidqvist_jain_2021}. 
+Mermaid.js is een open-source tool waarmee diagrammen en flowcharts kunnen worden opgesteld vanuit tekstuele syntax \autocite{sveidqvist_jain_2021}. De syntax is eenvoudig en leesbaar, waardoor diagrammen snel opgebouwd kunnen worden. Mermaid.js wordt vaak gebruikt voor documentatie, code-review en technische visualisaties \autocite{sveidqvist_jain_2021}.  
 
-\subsection{Eigen Bijdrage}
+\subsection{Eigen bijdrage}
 
-Binnen deze studie wordt Mermaid.js gebruikt als outputformaat. Hierdoor kunnen gegenereerde diagrammen eenvoudig aangepast worden en kan het geïntegreerd worden in documentatie.
+Binnen deze studie wordt Mermaid.js gebruikt als outputformaat voor de visualisaties. Hierdoor kunnen de gegenereerde diagrammen eenvoudig aangepast en geïntegreerd worden in documentatie.
 
 \newpage
 
+\section{Softwarecomprehensie}
+\label{sec:softwarecomprehensie}
+
+Program comprehension is het proces waarbij een ontwikkelaar probeert te begrijpen hoe een programma werkt. Binnen softwareontwikkeling is dit belangrijk omdat ontwikkelaars vaak meer tijd besteden aan het lezen van code dan aan het schrijven ervan \autocite{xia_bao_lo_xing_hassan_li_2018}.  
+
+Volgens \textcite{storey_2005} bestaan er twee belangrijke manieren waarop ontwikkelaars code begrijpen: het top-downmodel en het bottom-upmodel.  
+
+Bij het top-downmodel vertrekt een ontwikkelaar vanuit bestaande kennis over het programma of het domein. Op basis daarvan worden verwachtingen gevormd over de werking van de code \autocite{storey_2005}. Dit werkt goed bij hogere programmeertalen waar functienamen en structuren vaak duidelijk zijn.  
+
+Bij assemblercode is dit moeilijker omdat er weinig abstractie aanwezig is. Ontwikkelaars moeten de code daarom vaak regel per regel analyseren. Dit wordt het bottom-upmodel genoemd \autocite{storey_2005}. Hierbij worden kleine instructies geleidelijk gegroepeerd tot grotere logische delen. Voor beginners is dit proces vaak moeilijk en foutgevoelig \autocite{kawash_2024}.  
+
+\subsection{Visuele hulpmiddelen}
+
+Het menselijke werkgeheugen kan maar een beperkte hoeveelheid informatie tegelijk verwerken. Dit principe staat bekend als de Cognitive Load Theory \autocite{sweller_1988}.  
+
+Bij HLASM-code moet een beginner tegelijk de betekenis van instructies, registers en vertakkingen onthouden. Hierdoor kan het analyseren van assemblercode mentaal zwaar worden.  
+
+Grafische visualisaties kunnen deze belasting verminderen. Volgens de Dual-Coding Theory verwerkt het menselijke brein tekst en visuele informatie via verschillende kanalen \autocite{paivio_1971}. Door code en diagrammen samen te gebruiken, wordt informatie beter verdeeld en eenvoudiger verwerkt. Dit helpt bij het begrijpen van programmastructuren \autocite{cardenas_aponte_2017}.  
+
+\subsection{Eigen bijdrage}
+
+De proof-of-concept combineert HLASM-code met een visuele voorstelling van de control-flow. Hierdoor wordt de globale structuur van het programma zichtbaar zonder dat alle vertakkingen manueel gevolgd moeten worden.
+
+\section{Kolomgebaseerde broncode-architectuur}
+\label{sec:kolomgebaseerde-architectuur}
+
+HLASM gebruikt een vaste kolomstructuur voor broncode. Deze structuur komt oorspronkelijk uit het tijdperk van ponskaarten, waarbij elke lijn exact 80 tekens bevatte \autocite{bosworth_2009}. Hoewel ponskaarten niet meer gebruikt worden, blijft deze structuur behouden voor compatibiliteit met oudere systemen \autocite{ibm_hlasm_programmers_guide}.  
+
+Binnen HLASM hebben bepaalde kolommen een vaste betekenis \autocite{ibm_hlasm_programmers_guide}:
+
+\begin{itemize}
+    \item Kolom 1 tot en met 8 bevatten het label of de naam van een instructie.
+    \item Kolom 10 tot en met 14 bevatten de mnemonic.
+    \item Kolom 16 tot en met 71 bevatten de operanden.
+    \item Kolom 73 tot en met 80 worden genegeerd of gebruikt voor nummering.
+\end{itemize}
+
+Kolom 72 wordt gebruikt als continuation indicator. Wanneer een instructie te lang is voor één lijn, geeft een teken in kolom 72 aan dat de instructie verdergaat op de volgende regel \autocite{ibm_hlasm_programmers_guide}.  
+
+Deze vaste structuur maakt parsing moeilijker dan bij moderne programmeertalen. De betekenis van een spatie hangt namelijk af van de exacte positie binnen de lijn. Daarom moeten HLASM-parsers vooral werken met vaste kolomposities in plaats van gewone tekstsplitsing \autocite{zaytsev_2020}.  
+
+\subsection{Eigen bijdrage}
+
+Binnen deze studie wordt de parser opgebouwd rond deze vaste kolomstructuur. Door elke lijn eerst op te vullen tot 80 tekens kunnen labels, mnemonics en operanden correct uitgelezen worden via vaste posities.
+
 \section{Parsing van programmeertalen}
 
-Parsing is een fundamenteel onderdeel van de analyse en verwerking van programmeertalen. Tijdens het parsingproces wordt broncode geanalyseerd volgens een grammatica om de syntactische structuur van het programma te bepalen. Dit proces is een belangrijke stap binnen compilers, interpreters en analysetools \autocite{zaytsev_2020}.
+Parsing is het analyseren van broncode volgens de regels van een programmeertaal \autocite{zaytsev_2020}. Tijdens dit proces wordt bepaald hoe de verschillende onderdelen van een programma opgebouwd zijn. Parsing wordt gebruikt binnen compilers, interpreters en analysetools.  
 
-Een programmeertaal wordt meestal beschreven door grammaticaregels. Op basis van deze regels kan een parser bepalen of een stuk broncode syntactisch correct is en hoe de verschillende onderdelen van het programma met elkaar verbonden zijn. Het resultaat is vaak een boomstructuur, zoals een abstract syntax tree (AST), waarin de hiërarchische structuur van het programma wordt weergegeven \autocite{sun_fang_miao_you_yuan_chen_zhang_guo_chen_liu_et_al._2023}. 
+Programmeertalen worden meestal beschreven via grammaticaregels. Een parser gebruikt deze regels om te bepalen of code syntactisch correct is en hoe instructies met elkaar verbonden zijn \autocite{sun_fang_miao_you_yuan_chen_zhang_guo_chen_liu_et_al._2023}. Vaak wordt hierbij een boomstructuur opgebouwd, zoals een abstract syntax tree (AST).  
 
-\subsection{JavaScript Parsing}
+\subsection{JavaScript parsing}
 
-JavaScript is een geschikte programmeertaal om een parser mee te bouwen omdat het veel liberaries heeft en makkelijk integreert met webtechnologieën \autocite{mdn_contributors_2023}. Daardoor kan de parsinglogica gebruikt worden voor analyse en directe visualisatie in een webinterface. JavaScript heeft ook een brede community en documentatie die het makkelijker maken om een parser te ontwikkelen \autocite{mdn_contributors_2023}. 
+JavaScript is geschikt voor het bouwen van een parser omdat het eenvoudig samenwerkt met webtechnologieën \autocite{mdn_contributors_2023}. Hierdoor kan parsing gecombineerd worden met directe visualisatie in een webinterface.  
+
+Daarnaast beschikt JavaScript over veel libraries, documentatie en een grote community. Dit maakt het eenvoudiger om parsingfunctionaliteit te ontwikkelen \autocite{mdn_contributors_2023}.  

@@ -5,67 +5,116 @@
 \chapter{\IfLanguageName{dutch}{Methodologie}{Methodology}}%
 \label{ch:methodologie}
 
-Binnen dit hoofdstuk wordt toegelicht hoe dit toegepast en technisch onderzoek werd uitgevoerd. Het onderzoeksproces werd uitgevoerd in verschillende fasen. Per fase wordt de doelstelling, de gebruikte onderzoeksmethode en het bijhorende resultaat toegelicht. 
+Binnen dit hoofdstuk wordt toegelicht hoe het onderzoek werd uitgevoerd. Het onderzoek bestaat uit vijf opeenvolgende fasen. Elke fase heeft een eigen doel en bouwt verder op de resultaten van de vorige fase.
 
+Eerst werd het onderwerp theoretisch onderzocht via een literatuurstudie. Daarna werd gekeken hoe HLASM technisch is opgebouwd en welke onderdelen belangrijk zijn voor control-flowanalyse. Op basis daarvan werden de vereisten van de Proof-of-Concept bepaald. Vervolgens werd de applicatie ontwikkeld en getest. Tot slot werd onderzocht of de visualisatie helpt bij het begrijpen van HLASM-programma’s.
+
+De verschillende fasen sluiten logisch op elkaar aan. De resultaten uit de literatuurstudie vormden de basis voor de technische analyse. De technische analyse bepaalde daarna welke functionaliteiten nodig waren binnen de Proof-of-Concept. De implementatie en evaluatie zijn uiteindelijk gebaseerd op de conclusies uit deze eerdere fasen.
 
 \section{Fase 1: Literatuurstudie}
+\label{sec:fase1-literatuurstudie}
 
-Binnen de literatuurstudie werd onderzoek gedaan naar het probleemdomein en het oplossingsdomein. De doelstelling was om inzicht te krijgen in het belang van mainframes, de rol van HLASM en de moeilijkheden bij het begrijpen van assemblytalen voor beginnende ontwikkelaars. Daarnaast werd onderzocht welke visualisatietechnieken en bestaande tools gebruikt worden voor het analyseren van control flow. 
+De eerste fase van het onderzoek bestond uit een literatuurstudie. Het doel hiervan was om meer inzicht te krijgen in zowel het probleemdomein als het oplossingsdomein.
 
-De onderzoeksmethode in deze fase bestond uit het analyseren van wetenschappelijke literatuur, technische documentatie en bestaande tools. 
+Binnen het probleemdomein werd onderzocht waarom mainframes vandaag nog steeds gebruikt worden, welke rol HLASM daarin speelt en waarom het begrijpen van deze code moeilijk is voor beginnende ontwikkelaars. Daarbij werd ook gekeken naar de huidige situatie binnen de mainframeindustrie en het tekort aan nieuwe ontwikkelaars met mainframekennis.
 
-Het resultaat van deze fase is Hoofdstuk \ref{ch:literatuurstudie} (Literatuurstudie), waarin de deelvragen worden beantwoord en de noodzaak van een visualisatietool wordt onderbouwd.
+Binnen het oplossingsdomein werd onderzocht hoe visualisatie kan helpen bij softwarecomprehensie. Daarnaast werd gekeken naar bestaande control-flowdiagrammen, analysetechnieken en bestaande hulpmiddelen voor HLASM-code.
+
+Voor deze fase werd gebruik gemaakt van wetenschappelijke artikels, IBM-documentatie en documentatie van bestaande tools zoals FermaT en Tape/Z. Ook werden verschillende onderzoeken rond softwarevisualisatie, softwarecomprehensie en statische analyse bestudeerd.
+
+Tijdens de literatuurstudie werd bewust gezocht naar bronnen die zowel technisch als praktisch relevant zijn. Niet alleen de werking van HLASM was belangrijk, maar ook hoe ontwikkelaars bestaande code proberen te begrijpen en onderhouden.
+
+Het resultaat van deze fase wordt besproken in Hoofdstuk \ref{ch:literatuurstudie} (Literatuurstudie). De literatuurstudie vormt de theoretische basis van deze bachelorproef.
 
 \section{Fase 2: Technische analyse van HLASM}
+\label{sec:fase2-hlasmanalyse}
 
-In deze fase werd de structuur van HLASM-broncode geanalyseerd.  De doelstelling was het identificeren van structurele elementen die de control flow representeren, zoals labels, conditionele vertakkingen en sprongen.
+In de tweede fase werd onderzocht hoe HLASM-code technisch is opgebouwd. Het doel was om te bepalen welke onderdelen van de taal belangrijk zijn voor het begrijpen van de control flow van een programma.
 
-De methode bestond uit een technische analyse van representatieve HLASM-codefragmenten. Hierbij werd specifiek gekeken naar de kolomgebaseerde structuur en naar patronen die gebruikt kunnen worden voor statische analyse.
+Hiervoor werden verschillende HLASM-codefragmenten geanalyseerd. Er werd specifiek gekeken naar de vaste, kolomgebaseerde structuur van HLASM en naar instructies die de uitvoering van het programma beïnvloeden, zoals branch-instructies en subroutine-aanroepen.
 
-\newpage
+Daarnaast werd onderzocht hoe labels, sprongen en conditionele vertakkingen kunnen worden herkend via statische analyse. Hierbij werd gekeken welke instructies direct invloed hebben op de control flow en welke instructies enkel indirect een rol spelen via de condition code.
 
-Het resultaat van deze fase is Hoofdstuk \ref{ch:hlasmanalyse} (HLASM-analyse), waarin wordt vastgelegd welke structurele elementen noodzakelijk zijn voor de visualisatie van de control flow.
+Er werd ook onderzocht hoe relative branch-instructies, zoals de J-instructies, werken binnen HLASM. Deze instructies gebruiken een relatieve offset ten opzichte van de huidige instructiepositie om een sprong uit te voeren. Omdat deze instructies vaak voorkomen in modernere HLASM-code, was het belangrijk om deze mee op te nemen in de analyse.
+
+Daarnaast werden ook compare-and-branch-instructies zoals CGIJ onderzocht. Deze instructies combineren een vergelijking en een vertakking in één instructie. Hoewel deze instructies technisch relevant zijn voor control-flowanalyse, werden ze uiteindelijk buiten de scope van de Proof-of-Concept gehouden om de implementatie beperkt en haalbaar te houden.
+
+Het resultaat van deze analyse wordt besproken in Hoofdstuk \ref{ch:hlasmanalyse} (HLASM-analyse).
 
 \section{Fase 3: Requirementsanalyse}
+\label{sec:fase3-requirementsanalyse}
 
-Op basis van de literatuurstudie en de technische analyse werd een requirementsanalyse opgesteld. De doelstelling was het definiëren van een afgebakende en technisch haalbare scope voor de proof-of-concept.
+Op basis van de literatuurstudie en de technische analyse werd een requirementsanalyse uitgevoerd.
 
-Volgende aspecten werden bepaald:
+Het doel van deze fase was om te bepalen welke functionaliteiten de Proof-of-Concept moest bevatten en welke onderdelen buiten de scope van het onderzoek vielen.
 
+Tijdens deze fase werd vastgelegd:
 \begin{itemize}
-    \item Welke subset van HLASM-instructies representeert de control flow? 
-    \item Welke Mermaid.js-syntax vertaalt zich naar de juiste visualisatie van de control flow?
-    \item Wat zijn de meetbare succescriteria voor de evaluatiefase?
+    \item welke HLASM-instructies ondersteund worden,
+    \item hoe HLASM-code wordt omgezet naar Mermaid.js-syntax,
+    \item hoe de control-flow visueel wordt voorgesteld,
+    \item hoe de evaluatie van de tool uitgevoerd zal worden.
 \end{itemize}
 
-Het resultaat van deze fase is Hoofdstuk \ref{ch:cfvisualisatie} (Control-flow visualisatie), waarin een duidelijke afbakening en functionele eisen voor de verdere ontwikkeling en evaluatie staan beschreven. 
+Daarnaast werd bepaald hoe de parser de broncode verwerkt. De parser moest rekening houden met de vaste kolomstructuur van HLASM en commentaarregels of lege regels kunnen negeren. Ook werd beslist om enkel directe sprongen naar labels te ondersteunen. Macro-instructies en indirecte sprongen via registers vielen buiten de scope van de applicatie.
 
-\section{Fase 4: Ontwerp en Implementatie}
+Verder werd bepaald dat de tool eenvoudig en toegankelijk moest blijven. Daarom werd gekozen voor een webapplicatie die rechtstreeks in de browser gebruikt kan worden zonder extra installatie.
 
-In deze fase werd de proof-of-concept ontwikkeld. De doelstelling was het automatisch omzetten van een geselecteerde subset HLASM-code naar een control-flowdiagram in Mermaid.js-syntax
+Tot slot werd gekozen voor Mermaid.js als outputformaat. Mermaid.js gebruikt een eenvoudige tekstuele syntax die automatisch kan worden omgezet naar flowcharts. Hierdoor blijft de gegenereerde output leesbaar en makkelijk aanpasbaar.
 
-De ontwikkeling gebeurde iteratief. Er werd een JavaScript-gebaseerde parser ontworpen die via patroonherkenning instructies en labels detecteert in de HLASM-broncode. Vervolgens werden deze gemapt naar Mermaid.js-elementen.
+Het resultaat van deze fase wordt besproken in Hoofdstuk \ref{ch:cfvisualisatie} (Control-flow visualisatie).
 
-Het resultaat van deze fase is Hoofdstuk \ref{ch:poc} (Proof-of-Concept), waarin het ontwerp en de implementatie wordt weergegeven. 
+\section{Fase 4: Ontwerp en implementatie}
+\label{sec:fase4-ontwerp-implementatie}
 
-\newpage
+In de vierde fase werd de Proof-of-Concept ontwikkeld.
+
+Het doel was om een webapplicatie te bouwen die HLASM-code automatisch analyseert en omzet naar een control-flowdiagram met behulp van Mermaid.js.
+
+De applicatie werd ontwikkeld in JavaScript. Deze programmeertaal werd gekozen omdat JavaScript eenvoudig integreert met webtechnologieën en geschikt is voor het verwerken van tekstuele invoer in een webbrowser.
+
+De parser verwerkt de HLASM-code via stringmanipulatie en vaste kolomposities. Eerst wordt de broncode opgesplitst in afzonderlijke lijnen. Daarna worden labels, mnemonics en operanden uitgelezen op basis van vaste posities binnen de regel.
+
+Na het parsen worden de instructies gegroepeerd in logische blokken. Een blok bestaat uit een reeks instructies die sequentieel uitgevoerd worden zonder onderbreking. Wanneer een instructie een label bevat, een branch-instructie voorkomt of de END-instructie wordt bereikt, start een nieuw blok.
+
+Vervolgens worden de verbindingen tussen deze blokken bepaald. Conditionele vertakkingen zorgen voor meerdere mogelijke uitvoeringspaden, terwijl onvoorwaardelijke sprongen slechts één directe verbinding hebben.
+
+Tot slot wordt deze structuur omgezet naar Mermaid.js-syntax. Mermaid.js zet deze syntax daarna automatisch om naar een visueel diagram in de gebruikersinterface.
+
+Tijdens de implementatie werd stap voor stap gewerkt. Eerst werd een eenvoudige parser ontwikkeld. Daarna werd ondersteuning toegevoegd voor verschillende branch-instructies en labels. Pas daarna werd de visualisatie geïntegreerd.
+
+Door iteratief te werken kon de applicatie regelmatig getest worden met kleine HLASM-codefragmenten. Hierdoor konden fouten sneller opgespoord worden tijdens de ontwikkeling.
+
+Het resultaat van deze fase wordt besproken in Hoofdstuk \ref{ch:poc} (Proof-of-Concept).
 
 \section{Fase 5: Evaluatie}
+\label{sec:fase5-evaluatie}
 
-In de evaluatiefase werd onderzocht of de proof-of-concept effectief bijdraagt aan het sneller en correcter begrijpen van HLASM-control flow. 
+In de laatste fase werd de Proof-of-Concept geëvalueerd.
 
-Er werd een vergelijkende studie uitgevoerd met 4 beginnende mainframeontwikkelaars. De deelnemers analyseerden HLASM-codefragmenten, met of zonder gebruik van de PoC.
+Het doel van deze evaluatie was om te onderzoeken of de visualisatie helpt bij het begrijpen van de control flow van HLASM-programma's.
 
-Om de correctheid te kunnen meten, werden volgende criteria vastgelegd:
+De evaluatie werd uitgevoerd met vier deelnemers zonder voorkennis van HLASM. De deelnemers kregen vooraf een korte uitleg over labels, sprongen en control flow zodat ze de basisconcepten konden begrijpen.
 
+Daarna kregen de deelnemers verschillende HLASM-codefragmenten die ze moesten analyseren. De codefragmenten bevatten eenvoudige conditionele en onvoorwaardelijke vertakkingen.
+
+Deze opdrachten werden uitgevoerd:
 \begin{itemize}
-    \item het identificeren van start- en eindpunten,
-    \item het aanduiden van alle mogelijke vertakkingen,
-    \item het uitleggen van een bepaalde conditionele vertakking.
+    \item zonder hulpmiddel,
+    \item met gebruik van de ontwikkelde tool.
 \end{itemize}
 
-Naast correctheid werden de resultaten ook geëvalueerd op de benodigde tijd om de code te analyseren. 
+Tijdens de evaluatie werd gekeken of de deelnemers:
+\begin{itemize}
+    \item het startpunt van het programma konden herkennen,
+    \item vertakkingen correct konden aanduiden,
+    \item de globale structuur van het programma konden begrijpen.
+\end{itemize}
 
-Het resultaat van deze fase wordt besproken in Hoofdstuk \ref{ch:poc} (Proof-of-Concept) en geïnterpreteerd in Hoofdstuk \ref{ch:conclusie} (Conclusie).
+Daarnaast werd ook gekeken hoeveel tijd nodig was om de opdrachten uit te voeren. Hierbij werd onderzocht of de visualisatie hielp om sneller inzicht te krijgen in de structuur van het programma.
 
+Tijdens de evaluatie werd ook geobserveerd hoe deelnemers de diagrammen interpreteerden. Daarbij werd zichtbaar dat de visualisatie vooral helpt om sneller een overzicht te krijgen van de mogelijke uitvoeringspaden van het programma.
 
+De evaluatie bleef beperkt in omvang omdat deze bachelorproef focust op een Proof-of-Concept. Het doel van de evaluatie was daarom vooral om te onderzoeken of de aanpak bruikbaar en begrijpbaar is voor beginnende ontwikkelaars.
+
+De resultaten van deze evaluatie worden besproken in Hoofdstuk \ref{ch:poc} (Proof-of-Concept) en verder besproken in Hoofdstuk \ref{ch:conclusie} (Conclusie).

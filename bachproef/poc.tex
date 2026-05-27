@@ -3,26 +3,27 @@
 
 \section{Architectuur van de applicatie}
 
-De proof-of-concept werd geïmplementeerd als een webapplicatie die HLASM-broncode omzet naar een control-flowdiagram in Mermaid.js-syntax.
-Omdat het een webapplicatie is, hoeft de gebruiker niets te installeren.  
-De tool kan meteen gebruikt worden via de browser. Dit maakt het eenvoudig om de applicatie snel te testen en te gebruiken.
+De proof-of-concept werd geïmplementeerd als een webapplicatie die HLASM-broncode omzet naar een control-flowdiagram in Mermaid.js-syntax. Omdat het een webapplicatie is, hoeft de gebruiker niets te installeren. De tool kan onmiddellijk gebruikt worden via de browser. Dit maakt het mogelijk om de applicatie snel te testen en laagdrempelig te gebruiken binnen een leeromgeving of tijdens analyse van bestaande codefragmenten.
 
-De werking van de applicatie bestaat uit drie stappen:
+De architectuur van de applicatie werd bewust eenvoudig gehouden. De focus van deze bachelorproef ligt namelijk niet op complexe infrastructuur of backendverwerking, maar op het analyseren en visualiseren van control-flow. Daarom werd gekozen voor een client-side implementatie waarbij de volledige verwerking rechtstreeks in de browser gebeurt.
+
+De werking van de applicatie bestaat uit drie opeenvolgende stappen:
 
 \begin{enumerate}
     \item \textbf{Parsing}: de ingevoerde HLASM-broncode wordt opgesplitst in individuele instructies. Per regel worden label, mnemonic en operanden geïdentificeerd op basis van de kolomgebaseerde structuur.
     
     \item \textbf{Control-flow analyse}: op basis van de gedetecteerde instructies wordt bepaald hoe de uitvoering van het programma kan verlopen.
     
-    \item \textbf{Visualisatie}: de structuur wordt omgezet naar Mermaid.js-syntax, die vervolgens wordt omgezet naar een flowchart.
+    \item \textbf{Visualisatie}: de structuur wordt omgezet naar Mermaid.js-syntax, die vervolgens automatisch wordt weergegeven als een flowchart.
 \end{enumerate}
 
-\newpage
+Door deze opsplitsing in afzonderlijke stappen blijft de werking van de applicatie overzichtelijk. Elke fase heeft een duidelijke verantwoordelijkheid binnen het analyseproces. Dit maakt het eenvoudiger om de tool verder uit te breiden of afzonderlijke onderdelen te verbeteren.
+
+Daarnaast sluit deze structuur goed aan bij klassieke compilerarchitecturen, waar parsing en analyse eveneens in afzonderlijke fasen gebeuren. Binnen deze proof-of-concept werd echter bewust gekozen voor een vereenvoudigde aanpak die specifiek gericht is op control-flowanalyse van HLASM-programma's.
 
 \subsection{Stap 1: Parsing}
 
-In deze eerste stap wordt de HLASM-code verwerkt tot een lijst van instructies.
-Lege lijnen en commentaar (lijnen die starten met een *) worden genegeerd.
+In deze eerste stap wordt de HLASM-code verwerkt tot een lijst van instructies. De parser leest de broncode lijn per lijn in en verwerkt enkel regels die effectief instructies bevatten. Lege lijnen en commentaarregels worden genegeerd. Binnen HLASM starten commentaarregels typisch met een sterretje (*) in kolom 1.
 
 Voor elke lijn worden drie onderdelen bepaald:
 \begin{itemize}
@@ -31,167 +32,188 @@ Voor elke lijn worden drie onderdelen bepaald:
     \item het eerste operand (argument).
 \end{itemize}
 
-De parser maakt gebruik van de vaste kolomstructuur door specifieke delen van de lijn uit te lezen op vaste posities.
+De parser maakt gebruik van de vaste kolomstructuur van HLASM door specifieke delen van de lijn uit te lezen op vaste posities. Eerst wordt de lijn opgevuld tot exact tachtig tekens. Daarna worden via substring-operaties de verschillende velden uitgelezen.
 
-Na deze stap wordt elke lijn voorgesteld als een object met duidelijke velden.  
-Dit maakt het eenvoudiger om de volgende stap uit te voeren.
+Deze aanpak verschilt van moderne parsers voor programmeertalen zoals JavaScript of Python, die meestal werken op basis van tokens en vrije witruimte. Binnen HLASM is de exacte positie van tekst echter belangrijk voor de betekenis van een instructie.
+
+Na deze stap wordt elke lijn voorgesteld als een object met duidelijke velden. Dit maakt het eenvoudiger om de volgende stap van de analyse uit te voeren.
 
 \begin{lstlisting}[language=JavaScript, caption={De HLASM parser.}]
-function parseInstructions(hlasmCode) {
-    const instructions = [];
-    
-    hlasmCode.split('\n').forEach((line, index) => {
-        if (!line || line.trim() === "" || line.trim().startsWith("*"))
-        return;
+    function parseInstructions(hlasmCode) {
+        const instructions = [];
         
-        const padded   = line.padEnd(80, " ");
-        const label    = padded.substring(0, 8).trim();
-        const mnemonic = padded.substring(9, 14).trim().toUpperCase();
-        
-        if (!mnemonic) return;
-        
-        const operandField = padded.substring(15, 71).trim();
-        const operandMatch = operandField.match(/^([^\s']+|'[^']*')+/);
-        const fullOperand  = operandMatch ? operandMatch[0] : "";
-        const firstOperand = fullOperand.split(',')[0].trim();
-        
-        instructions.push({
-            lineNumber: index + 1,
-            raw: `${label.padEnd(8)} ${mnemonic.padEnd(5)} ${fullOperand}`,
-            label,
-            mnemonic,
-            operand: firstOperand
+        hlasmCode.split('\n').forEach((line, index) => {
+            if (!line || line.trim() === "" || line.trim().startsWith("*"))
+            return;
+            
+            const padded   = line.padEnd(80, " ");
+            const label    = padded.substring(0, 8).trim();
+            const mnemonic = padded.substring(9, 14).trim().toUpperCase();
+            
+            if (!mnemonic) return;
+            
+            const operandField = padded.substring(15, 71).trim();
+            const operandMatch = operandField.match(/^([^\s']+|'[^']*')+/);
+            const fullOperand  = operandMatch ? operandMatch[0] : "";
+            const firstOperand = fullOperand.split(',')[0].trim();
+            
+            instructions.push({
+                lineNumber: index + 1,
+                raw: `${label.padEnd(8)} ${mnemonic.padEnd(5)} ${fullOperand}`,
+                label,
+                mnemonic,
+                operand: firstOperand
+            });
         });
-    });
-    
-    return instructions;
-}
+        
+        return instructions;
+    }
 \end{lstlisting}
+
+Tijdens de implementatie werd vastgesteld dat de parsingfase cruciaal is voor de rest van de applicatie. Kleine fouten tijdens het uitlezen van labels of operanden zorgen er namelijk onmiddellijk voor dat de control-flow foutief wordt opgebouwd.
+
+Daarom werd de parser stapsgewijs getest met verschillende kleine HLASM-fragmenten. Hierbij werd gecontroleerd of labels correct herkend werden en of spronginstructies juist geïnterpreteerd werden.
 
 \subsection{Stap 2: Control-flow analyse}
 
-In deze stap wordt gekeken hoe het programma verloopt tijdens uitvoering.
+In deze stap wordt onderzocht hoe het programma zich tijdens uitvoering kan gedragen. Op basis van de geparste instructies wordt bepaald welke instructies elkaar kunnen opvolgen tijdens executie.
 
-De instructies worden gegroepeerd in blokken.  
-Een blok is een reeks instructies die na elkaar uitgevoerd worden, zonder onderbreking.
+De instructies worden gegroepeerd in logische blokken. Een blok bestaat uit een opeenvolgende reeks instructies zonder onderbreking in de control-flow. Deze techniek sluit aan bij het concept van basic blocks binnen compileranalyse.
 
 Een nieuw blok start in de volgende situaties:
 \begin{itemize}
     \item wanneer een instructie een label bevat,
     \item wanneer er een sprong (branch) gebeurt,
-    \item wanneer het programma eindigt (END).
+    \item wanneer het programma eindigt met de END-instructie.
 \end{itemize}
 
-Voor elk blok wordt ook bepaald hoe het blok eindigt.  
-Dit kan bijvoorbeeld een sprong zijn naar een ander label, of een gewone overgang naar het volgende blok.
+Voor elk blok wordt ook bepaald hoe het blok eindigt. Dit kan bijvoorbeeld een gewone overgang zijn naar het volgende blok of een sprong naar een ander label.
 
-Op deze manier ontstaat een structuur die beschrijft hoe de uitvoering van het programma kan verlopen.
+De analyse maakt daarnaast onderscheid tussen verschillende soorten vertakkingen:
+\begin{itemize}
+    \item sequentiële uitvoering,
+    \item conditionele sprongen,
+    \item onvoorwaardelijke sprongen.
+\end{itemize}
+
+Bij een conditionele sprong ontstaan meerdere mogelijke uitvoeringspaden. Wanneer een conditie waar is, wordt er vertakt naar een label. Indien de conditie niet waar is, loopt het programma verder naar de volgende instructie.
+
+Bij een onvoorwaardelijke sprong bestaat slechts één mogelijk vervolgpad. In dat geval wordt de uitvoering onmiddellijk verdergezet op het doel van de sprong.
+
+Door deze informatie op te slaan ontstaat uiteindelijk een eenvoudige control-flowgrafiek die later visueel kan worden weergegeven.
 
 \begin{lstlisting}[language=JavaScript, caption={De code die instructies in blokken verdeelt.}]
-function buildBlocks(instructions) {
-    let blockId = 0;
-    const blocks = [];
-    let currentBlock = createBlock(0);
-    
-    instructions.forEach((instr, i) => {
-        if (instr.label && currentBlock.lines.length > 0) {
+    function buildBlocks(instructions) {
+        let blockId = 0;
+        const blocks = [];
+        let currentBlock = createBlock(0);
+        
+        instructions.forEach((instr, i) => {
+            if (instr.label && currentBlock.lines.length > 0) {
+                blocks.push(currentBlock);
+                currentBlock = createBlock(++blockId);
+            }
+            
+            currentBlock.lines.push(instr);
+            
+            if (instr.label) {
+                currentBlock.labels.push(instr.label);
+            }
+            
+            const isBranch = isBranchInstruction(instr.mnemonic);
+            const isEnd = instr.mnemonic === "END";
+            
+            if (isBranch || isEnd) {
+                currentBlock.exit = instr;
+                blocks.push(currentBlock);
+                currentBlock = createBlock(++blockId);
+            } else if (instructions[i + 1] && instructions[i + 1].label) {
+                currentBlock.exit = { mnemonic: "SEQUENTIAL", operand: "" };
+                blocks.push(currentBlock);
+                currentBlock = createBlock(++blockId);
+            }
+        });
+        
+        if (currentBlock.lines.length > 0 && !blocks.includes(currentBlock)) {
             blocks.push(currentBlock);
-            currentBlock = createBlock(++blockId);
         }
         
-        currentBlock.lines.push(instr);
-        
-        if (instr.label) {
-            currentBlock.labels.push(instr.label);
-        }
-        
-        const isBranch = isBranchInstruction(instr.mnemonic);
-        const isEnd = instr.mnemonic === "END";
-        
-        if (isBranch || isEnd) {
-            currentBlock.exit = instr;
-            blocks.push(currentBlock);
-            currentBlock = createBlock(++blockId);
-        } else if (instructions[i + 1] && instructions[i + 1].label) {
-            currentBlock.exit = { mnemonic: "SEQUENTIAL", operand: "" };
-            blocks.push(currentBlock);
-            currentBlock = createBlock(++blockId);
-        }
-    });
-    
-    if (currentBlock.lines.length > 0 && !blocks.includes(currentBlock)) {
-        blocks.push(currentBlock);
+        return blocks;
     }
-    
-    return blocks;
-}
 \end{lstlisting}
+
+Tijdens de implementatie bleek dat vooral conditionele vertakkingen belangrijk zijn voor het begrijpen van de globale structuur van HLASM-programma's. Deze instructies bepalen namelijk welke delen van het programma al dan niet uitgevoerd worden.
+
+Daarom werd binnen de control-flowanalyse extra aandacht besteed aan branch-instructies zoals \texttt{BE}, \texttt{BNE}, \texttt{BH} en \texttt{BL}. Deze instructies vormen de basis van veel logische structuren binnen HLASM-programma's.
 
 \subsection{Stap 3: Visualisatie}
 
 In de laatste stap wordt de gevonden structuur omgezet naar een visueel diagram.
 
-Eerst worden alle blokken voorgesteld als knopen (nodes).  
-De inhoud van elk blok wordt weergegeven als tekst in de knoop.
+Eerst worden alle blokken voorgesteld als knopen (nodes). De inhoud van elk blok wordt weergegeven als tekst in de knoop. Hierdoor blijft zichtbaar welke instructies binnen een bepaald blok voorkomen.
 
-Daarna worden verbindingen (pijlen) toegevoegd tussen de blokken:
+Daarna worden verbindingen toegevoegd tussen de verschillende blokken:
 \begin{itemize}
-    \item een gewone pijl voor een normale overgang,
+    \item een gewone pijl voor een sequentiële overgang,
     \item een pijl met label voor een conditionele sprong,
     \item een directe pijl voor een onvoorwaardelijke sprong.
 \end{itemize}
 
-Deze informatie wordt omgezet naar Mermaid.js-syntaxis.  
-Mermaid.js zorgt er vervolgens voor dat deze tekst automatisch wordt weergegeven als een flowchart.
+Deze structuur wordt omgezet naar Mermaid.js-syntax. Mermaid.js genereert vervolgens automatisch een flowchart op basis van deze tekstuele beschrijving.
 
-\begin{lstlisting}[language=JavaScript, caption={De conversie naar mermaid.js.}]
-function blocksToMermaid(blocks) {
-    let mermaid = "%%{init: {'themeVariables': {'fontFamily': 'monospace'}}}%%\nflowchart TD\n";
-    
-    blocks.forEach(block => {
-        const text = block.lines
-        .map(l => l.raw.replace(/\s+/, ' ').trim()).join("<br/>");
-        mermaid += `    ${block.id}["${text}"]\n`;
-    });
-    
-    blocks.forEach((block, i) => {
-        const next = blocks[i + 1];
-        const exit = block.exit;
+De keuze voor Mermaid.js biedt verschillende voordelen. Ten eerste blijft de output leesbaar als gewone tekst. Daarnaast kunnen diagrammen eenvoudig aangepast worden zonder gespecialiseerde software. Verder kan Mermaid.js geïntegreerd worden in documentatieplatformen zoals GitHub of Markdown-documentatie.
+
+\begin{lstlisting}[language=JavaScript, caption={De conversie naar Mermaid.js.}]
+    function blocksToMermaid(blocks) {
+        let mermaid = "%%{init: {'themeVariables': {'fontFamily': 'monospace'}}}%%\nflowchart TD\n";
         
-        // we have reached the last block
-        if (!exit) return;
+        blocks.forEach(block => {
+            const text = block.lines
+            .map(l => l.raw.replace(/\s+/, ' ').trim()).join("<br/>");
+            mermaid += `    ${block.id}["${text}"]\n`;
+        });
         
-        const m = exit.mnemonic;
-        const targetLabel = exit.operand;
+        blocks.forEach((block, i) => {
+            const next = blocks[i + 1];
+            const exit = block.exit;
+            
+            // we have reached the last block
+            if (!exit) return;
+            
+            const m = exit.mnemonic;
+            const targetLabel = exit.operand;
+            
+            if (isConditionalBranch(m)) {
+                const targetBlock = findBlockByLabel(blocks, targetLabel);
+                if (targetBlock) mermaid += `    ${block.id} -->|${m}| ${targetBlock.id}\n`;
+                if (next) mermaid += `    ${block.id} --> ${next.id}\n`;
+            } else if (isUnconditionalBranch(m)) {
+                const targetBlock = findBlockByLabel(blocks, targetLabel);
+                if (targetBlock) mermaid += `    ${block.id} --> ${targetBlock.id}\n`;
+            } else if (m === "SEQUENTIAL" && next) {
+                mermaid += `    ${block.id} --> ${next.id}\n`;
+            }
+        });
         
-        if (isConditionalBranch(m)) {
-            const targetBlock = findBlockByLabel(blocks, targetLabel);
-            if (targetBlock) mermaid += `    ${block.id} -->|${m}| ${targetBlock.id}\n`;
-            if (next) mermaid += `    ${block.id} --> ${next.id}\n`;
-        } else if (isUnconditionalBranch(m)) {
-            const targetBlock = findBlockByLabel(blocks, targetLabel);
-            if (targetBlock) mermaid += `    ${block.id} --> ${targetBlock.id}\n`;
-        } else if (m === "SEQUENTIAL" && next) {
-            mermaid += `    ${block.id} --> ${next.id}\n`;
-        }
-    });
-    
-    return mermaid;
-}
+        return mermaid;
+    }
 \end{lstlisting}
+
+Door gebruik te maken van Mermaid.js blijft de visualisatie bovendien flexibel. De gegenereerde output kan later uitgebreid worden met bijkomende visuele elementen of andere soorten diagrammen.
 
 \subsection{Gebruikersinterface}
 
-De gebruikersinterface van de applicatie is eenvoudig opgebouwd.
+De gebruikersinterface van de applicatie werd bewust eenvoudig gehouden zodat de focus volledig op de analyse van HLASM-code blijft liggen.
 
-Er zijn twee onderdelen:
+De interface bestaat uit twee hoofdonderdelen:
 \begin{itemize}
     \item een invoerveld waarin de gebruiker HLASM-code kan invoeren,
-    \item een visualisatiepaneel waarin het diagram wordt weergegeven.
+    \item een visualisatiepaneel waarin het diagram automatisch wordt weergegeven.
 \end{itemize}
 
-Wanneer de gebruiker code invoert, wordt het diagram automatisch bijgewerkt.  
-De gebruiker ziet dus onmiddellijk het resultaat van de analyse.
+Wanneer de gebruiker code invoert of wijzigt, wordt de analyse automatisch opnieuw uitgevoerd. Hierdoor krijgt de gebruiker onmiddellijk feedback over de structuur van het programma.
+
+Deze interactieve aanpak maakt het eenvoudiger om kleine wijzigingen in de code te testen en onmiddellijk te zien hoe de control-flow hierdoor verandert.
 
 \begin{figure}[h!]
     \centering
@@ -212,35 +234,33 @@ Het gebruik van de tool verloopt in enkele eenvoudige stappen:
     \item Het diagram wordt onmiddellijk visueel weergegeven.
 \end{enumerate}
 
-De gebruiker hoeft geen kennis te hebben van Mermaid.js. De visualisatie wordt volledig automatisch gegenereerd en helpt bij het begrijpen van de structuur van het programma.
+De gebruiker hoeft geen kennis te hebben van Mermaid.js of van de interne werking van de parser. De visualisatie wordt volledig automatisch gegenereerd en helpt bij het begrijpen van de globale structuur van het programma.
+
+Daarnaast kan de gebruiker de gegenereerde Mermaid.js-syntax kopiëren en later verder aanpassen of hergebruiken binnen documentatie.
 
 \section{Beperkingen van de implementatie}
 
-Omdat de implementatie gebruik maakt van een vereenvoudige aanpak zijn er enkele beperkingen.
+Omdat de implementatie gebruik maakt van een vereenvoudigde aanpak zijn er enkele beperkingen.
 
-Ten eerste wordt geen volledige syntactische of semantische analyse uitgevoerd. De parser gaat ervan uit dat de invoer de standaard kolomstructuur volgt. Als dit niet het geval is, kan de interpretatie fout zijn.
+Ten eerste wordt geen volledige syntactische of semantische analyse uitgevoerd. De parser gaat ervan uit dat de invoer de standaard kolomstructuur van HLASM volgt. Wanneer de invoer hiervan afwijkt, kan de interpretatie foutief zijn.
 
-Daarnaast worden macro-instructies niet uitgewerkt. Macros kunnen meerdere instructies bevatten, waardoor een deel van de control-flow niet zichtbaar is in het diagram.
+Daarnaast worden macro-instructies niet uitgewerkt. Macro's kunnen meerdere verborgen instructies bevatten waardoor een deel van de control-flow niet zichtbaar wordt in het diagram.
 
-Verder worden enkel directe sprongen naar labels ondersteund.  
-Indirecte sprongen, bijvoorbeeld via registers (zoals \texttt{BR R14}), worden niet geanalyseerd.
+Verder worden enkel directe sprongen naar labels ondersteund. Indirecte sprongen via registers, zoals \texttt{BR R14}, worden niet geanalyseerd omdat hierbij het sprongdoel pas tijdens uitvoering gekend is.
 
-Tot slot wordt de condition code niet inhoudelijk geïnterpreteerd.  
+Ook de inhoud van de condition code wordt niet geïnterpreteerd. De tool detecteert enkel dat een conditionele sprong plaatsvindt, maar analyseert niet waarom een bepaalde conditie waar of onwaar wordt.
 
-Deze beperkingen zijn aanvaardbaar binnen deze proof-of-concept.  
-De focus ligt op het zichtbaar maken van de globale structuur van het programma.
+Deze beperkingen zijn aanvaardbaar binnen de scope van deze proof-of-concept. De focus van het onderzoek ligt voornamelijk op het zichtbaar maken van de globale structuur van HLASM-programma's.
 
 \newpage
 
 \section{Evaluatie}
 
-De evaluatie onderzoekt of de tool helpt bij het begrijpen van HLASM-programma’s.
+De evaluatie onderzoekt in welke mate de tool helpt bij het begrijpen van HLASM-programma's.
 
-Alle deelnemers hadden geen voorkennis van HLASM.  
-Ze kregen vooraf een korte uitleg over control-flow, met nadruk op labels en sprongen.
+Alle deelnemers hadden geen voorkennis van HLASM. Voor de start van de evaluatie kregen zij een korte uitleg over labels, sprongen en control-flow.
 
-De evaluatie werd uitgevoerd met vier deelnemers.  
-Elke deelnemer kreeg twee codefragmenten en moest:
+De evaluatie werd uitgevoerd met vier deelnemers. Elke deelnemer kreeg twee codefragmenten en moest:
 \begin{itemize}
     \item het startpunt identificeren,
     \item vertakkingen aanduiden,
@@ -250,19 +270,54 @@ Elke deelnemer kreeg twee codefragmenten en moest:
 Deze opdrachten werden uitgevoerd:
 \begin{itemize}
     \item zonder hulpmiddel,
-    \item met gebruik van de tool.
+    \item met gebruik van de ontwikkelde tool.
 \end{itemize}
+
+Het doel van deze aanpak was om te onderzoeken of de visualisatie het eenvoudiger maakt om een overzicht van het programma te krijgen.
+
+\subsection{Testscenario}
+
+Tijdens de evaluatie werd gebruik gemaakt van eenvoudige HLASM-fragmenten waarin zowel conditionele als onvoorwaardelijke vertakkingen voorkwamen.
+
+Het doel van deze testen was om na te gaan of de tool de globale structuur van het programma correct kon visualiseren en of deelnemers hierdoor sneller inzicht kregen in de control-flow.
+
+Onderstaand voorbeeld werd gebruikt tijdens de evaluatie:
+
+\begin{lstlisting}[language=HLASM, caption={Voorbeeld van een gebruikt testscenario.}]
+    ----+----1----+----2----+----3----+----4----+----5----+----6----+----7--
+    START    CR    R1,R2
+    BE    GELIJK
+    B     VERDER
+    *
+    GELIJK   AR    R1,R2
+    CR    R1,R3
+    BNE   CHECK
+    *
+    CHECK    SR    R3,R4
+    J     EINDE
+    
+    VERDER   AR    R2,R2
+    BE    EINDE
+    *
+    EINDE    END
+\end{lstlisting}
+
+In dit voorbeeld wordt eerst een vergelijking uitgevoerd tussen twee registers. Indien beide waarden gelijk zijn, wordt er vertakt naar het label \texttt{GELIJK}. Indien dit niet het geval is, wordt er verder gesprongen naar \texttt{VERDER}.
+
+De tool detecteert automatisch de labels en spronginstructies en zet deze om naar een control-flowdiagram. Hierdoor wordt de globale structuur van het programma onmiddellijk zichtbaar.
 
 \subsection{Resultaten}
 
-Uit de evaluatie blijkt dat de tool vooral helpt om snel een overzicht te krijgen van de globale structuur van een programma.
+Uit de evaluatie blijkt dat de tool vooral helpt om sneller een overzicht te krijgen van de structuur van een programma.
 
-De deelnemers konden met de visualisatie sneller zien hoe de verschillende delen van het programma met elkaar verbonden zijn en waar vertakkingen plaatsvinden. Dit maakte het eenvoudiger om de algemene flow te begrijpen.
+De deelnemers konden met de visualisatie sneller zien hoe verschillende delen van het programma met elkaar verbonden zijn en waar vertakkingen plaatsvinden. Dit maakte het eenvoudiger om de algemene flow van het programma te begrijpen.
 
-Tegelijk werd duidelijk dat dit overzicht niet voldoende is om de code volledig te begrijpen.  
-De deelnemers gaven aan dat het nog steeds nodig is om de volledige code lijn per lijn te bekijken om de werking correct te interpreteren.
+Daarnaast bleek dat deelnemers minder moeite hadden om het startpunt en de verschillende uitvoeringspaden correct aan te duiden wanneer de visualisatie beschikbaar was.
 
-De tool werd daarom niet gezien als een vervanging van manuele analyse, maar als een hulpmiddel dat het proces ondersteunt.
+Tegelijk werd duidelijk dat dit overzicht niet voldoende is om de code volledig inhoudelijk te begrijpen. De deelnemers gaven aan dat het nog steeds noodzakelijk blijft om de code lijn per lijn te analyseren om exact te begrijpen wat een programma doet.
 
-Daarnaast werd opgemerkt dat de meerwaarde van de tool vooral zichtbaar is bij grotere programma’s.  
-Bij kleinere codefragmenten is de structuur meestal eenvoudig genoeg om manueel te volgen, waardoor de visualisatie weinig extra toevoegt.
+De tool werd daarom niet gezien als een vervanging van manuele analyse, maar als een ondersteunend hulpmiddel dat sneller inzicht geeft in de structuur van een programma.
+
+Verder werd vastgesteld dat de meerwaarde van de tool vooral zichtbaar wordt bij grotere programma's. Bij kleine codefragmenten blijft de structuur meestal eenvoudig genoeg om handmatig te volgen. Naarmate de hoeveelheid vertakkingen en labels toeneemt, wordt het voordeel van een visuele voorstelling duidelijk groter.
+
+De evaluatie toont daarmee aan dat eenvoudige control-flowvisualisatie nuttig kan zijn als ondersteuning tijdens het leren en analyseren van HLASM-programma's.

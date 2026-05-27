@@ -1,20 +1,20 @@
 \chapter{\IfLanguageName{dutch}{HLASM-analyse}{HLASM-analysis}}%
 \label{ch:hlasmanalyse}
 
-In dit onderzoek worden de termen "assembler" en "HLASM" gebruikt als synoniemen voor de High Level Assembler van IBM voor z/Architecture. De analyse wordt uitgevoerd op basis van de verkregen kennis vanuit \textcite{ehrman_2001} en \textcite{hlasm_language_reference}. 
+In dit onderzoek worden de termen assembler en HLASM gebruikt als synoniemen voor de High Level Assembler van IBM voor z/Architecture. De analyse wordt uitgevoerd op basis van de verkregen kennis vanuit \textcite{ehrman_2001} en \textcite{ibm_hlasm_programmers_guide}. 
 
 \section{Inleiding}
 
 High Level Assembler (HLASM) is een low-level programmeertaal voor IBM mainframes. Een HLASM-programma bestaat uit een reeks instructies die direct met de hardware interageren. Er zijn vier soorten instructies: commentaarinstructies, machine-instructies, assemblerinstructies en macroinstructies. 
 
 \begin{itemize}
-    \item \textbf{Commentaarinstructies}; 
+    \item \textbf{Commentaar-instructies}; 
         Deze instructies bieden toelichting in het programma voor de leesbaarheid en begrijpbaarheid. 
     \item \textbf{Machine-instructies}; 
         Deze instructies worden omgezet naar in machinetaalinstructies, die de cpu uitvoert wanneer het programma wordt uitgevoerd. 
-    \item \textbf{Assemblerinstructies};  
+    \item \textbf{Assembler-instructies};  
         Deze instructies geven informatie aan de assembler. Ze kunnen bijvoorbeeld gebruikt worden om gegevens te genereren of een titel te geven aan de uitvoer. 
-    \item \textbf{Macroinstructies}; 
+    \item \textbf{Macro-instructies}; 
         Deze instructies worden gebruikt als referentie naar een groep van instructies. De assembler vervangt die referentie automatisch naar de groep instructies. 
 \end{itemize}
 
@@ -24,7 +24,7 @@ De bovenvermelde instructies, met uitzondering tot commentaarinstructies, bestaa
 
 \begin{itemize}
     \item The name/label field 
-    \item The operartion/mnemonic field (altijd verplicht)
+    \item The operation/mnemonic field (altijd verplicht)
     \item The operand field (bij meerdere operands zijn deze gescheiden door een komma)
     \item The remarks field
 \end{itemize}
@@ -42,7 +42,7 @@ Elk van deze velden zijn gescheiden met één of meerdere spaties.
 
 \section{De kolomgebaseerde structuur}
 
-De Assembler verwerkt records van precies 80 bytes lang, dus dat betekent 80 tekens in één lijn code. Het aantal tekens wordt gerepresenteerd als kolommen. De instructies nemen enkel de posisties 1 tot en met 71 in beslag. Daarnaast, dient kolom 72 om mee te geven als de volgende lijn code een voortzetting is van de huidig of een volledig nieuwe regel. Wanneer een niet-leeg teken ingevuld is, betekent dit dat het een voortzetting is. Bij een voortzetting, start de volgende regel vanaf kolom 16. De kollomen 73 tot 80 worden door de assembler genegeerd. 
+De Assembler verwerkt records van precies 80 bytes lang, dus dat betekent 80 tekens in één lijn code. Het aantal tekens wordt gerepresenteerd als kolommen. De instructies nemen enkel de posities 1 tot en met 71 in beslag. Daarnaast, dient kolom 72 om mee te geven als de volgende lijn code een voortzetting is van de huidige of een volledig nieuwe regel. Wanneer een niet-leeg teken ingevuld is, betekent dit dat het een voortzetting is. Bij een voortzetting, start de volgende regel vanaf kolom 16. De kolommen 73 tot 80 worden door de assembler genegeerd. 
 
 De kolommen die in beslag worden genomen door de instructies (1 - 71), zijn nogmaals opgedeeld voor de verschillende velden: 
 
@@ -57,15 +57,15 @@ De kolommen die in beslag worden genomen door de instructies (1 - 71), zijn nogm
         \hline
         9 & Blank \\
         \hline
-        10 - 14 & De operartion/mnemonic \\
+        10 - 14 & De operation/mnemonic \\
         \hline
         15 & Blank  \\
         \hline
-        16 - 71 & De operands(s), gescheiden door komma's - hier mogen geen spaties voorkomen (enkel tussen quotes). Een spatie beëindigt het operand-veld, alles daarna behoort tot het remarks-veld.
+        16 - 71 & De operand(s), gescheiden door komma's - hier mogen geen spaties voorkomen (enkel tussen quotes). Een spatie beëindigt het operand-veld, alles daarna behoort tot het remarks-veld.
          \\
         \hline
     \end{tabular}
-    \caption{De kolomgebaseerde structuur van een hlasm-instructie.}
+    \caption{De kolomgebaseerde structuur van een HLASM-instructie.}
     \label{tab:kolomstructuur}
 \end{table}
 
@@ -184,7 +184,7 @@ Dit gebeurt door het aanpassen van het adres van de volgende uit te voeren instr
 
 Naast conditionele vertakkingen bestaan er ook onvoorwaardelijke sprongen. Deze instructies voeren altijd een sprong uit, onafhankelijk van de condition code. Dit zorgt ervoor dat de sequentiële uitvoering expliciet wordt doorbroken.
 
-Verder zijn er instructies die gebruikt worden voor het oproepen van subroutines. Eerst wordt het terugkeeradres opgeslaan, vervolgens wordt er vertakt naar een andere locatie in het programma. Op het einde kan de uitvoering hervat worden op de oorspronkelijke locatie.
+Verder zijn er instructies die gebruikt worden voor het oproepen van subroutines. Eerst wordt het terugkeeradres opgeslagen, vervolgens wordt er vertakt naar een andere locatie in het programma. Op het einde kan de uitvoering hervat worden op de oorspronkelijke locatie.
 
 \newpage
 
@@ -224,7 +224,7 @@ De werking van deze instructies is gelijkaardig aan gewone branch-instructies. Z
 
 \subsection{Compare-and-Branch (CGIJ)-instructies}
 
-HLASM bevat ook compare-and-branch instructies. Deze combineren een vergelijking en een vertakking in één enkele instructie.
+HLASM bevat ook compare-and-branch-instructies. Deze combineren een vergelijking en een vertakking in één enkele instructie.
 
 Een voorbeeld hiervan is de \texttt{CGIJ}-instructie. Deze instructie vergelijkt een registerwaarde met een onmiddellijke waarde en voert daarna eventueel een sprong uit afhankelijk van het resultaat.
 
@@ -287,5 +287,5 @@ Instructies die de condition code instellen spelen een indirecte rol. Zij bepale
 
 Binnen deze bachelorproef ligt de focus op het detecteren van labels en klassieke branch-instructies, zoals B- en J-instructies. Labels worden gemodelleerd als knooppunten in de control-flowgrafiek, terwijl vertakkingen worden voorgesteld als verbindingen tussen deze knooppunten.
 
-Meer complexe instructies, zoals compare-and-branch instructies, worden buiten de scope van de proof of concept gehouden.
+Meer complexe instructies, zoals compare-and-branch-instructies, worden buiten de scope van de proof of concept gehouden.
 

@@ -1,11 +1,6 @@
 %%=============================================================================
 %% Conclusie
 %%=============================================================================
-
-\chapter{Conclusie}%
-\label{ch:conclusie}
-
-
 % TODO: Trek een duidelijke conclusie, in de vorm van een antwoord op de
 % onderzoeksvra(a)g(en). Wat was jouw bijdrage aan het onderzoeksdomein en
 % hoe biedt dit meerwaarde aan het vakgebied/doelgroep? 
@@ -15,7 +10,10 @@
 % Heeft het onderzoek geleid tot nieuwe vragen die uitnodigen tot verder 
 %onderzoek?
 
-In deze bachelorproef werd onderzocht in welke mate statische analyse en Mermaid-diagrammen kunnen helpen bij het leren van HLASM door beginnende ontwikkelaars. 
+\chapter{Conclusie}%
+\label{ch:conclusie}
+
+In deze bachelorproef werd onderzocht in welke mate statische analyse en Mermaid-diagrammen kunnen helpen bij het leren van HLASM door beginnende ontwikkelaars.
 
 De centrale onderzoeksvraag luidde:
 
@@ -24,18 +22,26 @@ De centrale onderzoeksvraag luidde:
     Hoe effectief versnellen statische analyse en Mermaid-diagrammen het leerproces van HLASM bij beginners?
 \end{quote}
 
-Om deze vraag te beantwoorden werd eerst een literatuurstudie uitgevoerd naar mainframes, HLASM en de moeilijkheden die beginners ervaren bij assemblytalen. Daarna werd een analyse gemaakt van HLASM om te bepalen welke onderdelen belangrijk zijn voor de control-flow. Op basis hiervan werd een proof-of-concept ontwikkeld die HLASM-code omzet naar een diagram in Mermaid.js.
+Om deze onderzoeksvraag te beantwoorden werd eerst een literatuurstudie uitgevoerd rond mainframes, HLASM en de problemen die beginners ervaren bij assemblytalen. Daarna werd onderzocht welke onderdelen van HLASM belangrijk zijn voor de control-flow van een programma. Op basis van deze analyse werd een proof-of-concept ontwikkeld die HLASM-code automatisch omzet naar een diagram in Mermaid.js.
 
-Uit de evaluatie blijkt dat de visualisatie vooral helpt om sneller een overzicht te krijgen van de structuur van een programma. De deelnemers konden makkelijker zien hoe verschillende delen van de code met elkaar verbonden zijn en waar vertakkingen plaatsvinden.
+Uit de evaluatie blijkt dat de visualisatie vooral helpt om sneller inzicht te krijgen in de structuur van een programma. De deelnemers konden eenvoudiger zien hoe verschillende delen van de code met elkaar verbonden zijn en waar vertakkingen plaatsvinden. Vooral labels, conditionele sprongen en opeenvolgende blokken code werden sneller herkend wanneer gebruik werd gemaakt van de visualisatie.
 
-Tegelijk werd duidelijk dat deze visualisatie niet voldoende is om de code volledig te begrijpen. De deelnemers gaven aan dat het nog steeds nodig is om de code zelf te lezen en te analyseren. De tool versnelt dus niet het volledige leerproces, maar helpt vooral bij het begrijpen van de globale structuur.
+Tegelijk werd duidelijk dat de visualisatie niet voldoende is om de code volledig te begrijpen. De deelnemers gaven aan dat het nog steeds nodig is om de code regel per regel te lezen en te analyseren. De tool versnelt dus niet het volledige leerproces, maar helpt vooral om sneller een algemeen overzicht van het programma te krijgen.
 
-De tool wordt daarom best gezien als een aanvullend hulpmiddel, en niet als een vervanging van manuele analyse. Vooral bij grotere programma’s biedt de visualisatie een duidelijke meerwaarde, omdat het moeilijker is om daar zelf snel een overzicht van te krijgen. Bij kleinere programma’s is deze meerwaarde beperkter.
+De tool moet daarom gezien worden als een ondersteunend hulpmiddel en niet als een vervanging van manuele analyse. Vooral bij grotere programma’s biedt de visualisatie een duidelijke meerwaarde, omdat het daar moeilijker wordt om zelf snel een overzicht van de control-flow te krijgen. Bij kleinere programma’s is de structuur meestal eenvoudig genoeg om zonder extra hulpmiddelen te volgen.
 
-Er moet rekening worden gehouden met de beperkingen van dit onderzoek. De proof-of-concept ondersteunt slechts een beperkt deel van HLASM en houdt geen rekening met complexere constructies zoals macro’s of indirecte sprongen. Daarnaast was de testgroep klein, waardoor de resultaten niet volledig veralgemeend kunnen worden.
+Tijdens het onderzoek werd ook duidelijk dat HLASM een programmeertaal is waarbij programmacomprehensie sterk afhankelijk is van ervaring. Beginners hebben vaak moeite met het herkennen van de logische structuur. De visualisatie helpt om deze structuur duidelijker zichtbaar te maken en vermindert daardoor een deel van de complexiteit van de code.
 
-Ondanks deze beperkingen toont dit onderzoek aan dat een eenvoudige visualisatietool nuttig kan zijn bij het analyseren van HLASM-code. Dit is relevant in de praktijk, waar het begrijpen van bestaande code vaak moeilijk is door een gebrek aan documentatie.
+Daarnaast toont het onderzoek aan dat zelfs een beperkte vorm van statische analyse al bruikbare resultaten kan opleveren. De ontwikkelde proof-of-concept voert geen volledige syntactische analyse uit, maar kan toch op een relatief eenvoudige manier de belangrijkste control-flowstructuren herkennen.
 
-Voor toekomstig werk kan de tool verder uitgebreid worden met ondersteuning voor meer instructies en complexere situaties. Ook kan onderzocht worden hoe deze visualisatie geïntegreerd kan worden in bestaande ontwikkelomgevingen. Daarnaast kan een grotere evaluatie bijkomende inzichten geven.
+Er moet wel rekening gehouden worden met de beperkingen van dit onderzoek. De proof-of-concept ondersteunt slechts een beperkt deel van HLASM en houdt geen rekening met complexere constructies zoals macro’s, indirecte sprongen of dynamische control-flow via registers. Ook wordt de condition code niet inhoudelijk geïnterpreteerd. Hierdoor blijft de visualisatie een vereenvoudigde voorstelling van het programma.
 
-Samengevat kan gesteld worden dat statische analyse in combinatie met een visuele voorstelling helpt om de structuur van HLASM-programma’s sneller te begrijpen. De tool ondersteunt het leerproces, maar vervangt het niet.
+Daarnaast bestond de evaluatie slechts uit vier deelnemers. Hoewel deze resultaten nuttige inzichten geven, zijn ze onvoldoende om algemene conclusies te trekken voor alle beginnende mainframeontwikkelaars. Een grotere evaluatie met meer deelnemers zou betrouwbaardere resultaten kunnen opleveren.
+
+Tijdens de ontwikkeling werd ook duidelijk dat de vaste kolomstructuur van HLASM een belangrijke rol speelt bij parsing en analyse. Moderne programmeertalen gebruiken meestal een flexibelere syntax, terwijl HLASM sterk afhankelijk blijft van vaste posities binnen een lijn broncode. Hierdoor verschilt het parseren van HLASM sterk van moderne programmeertalen.
+
+Voor toekomstig werk kan de tool verder uitgebreid worden met ondersteuning voor meer instructies en complexere situaties. Ook kan onderzocht worden hoe de visualisatie gekoppeld kan worden aan bestaande mainframeontwikkelomgevingen of analysetools. Daarnaast kan onderzocht worden of extra visualisaties, zoals data-flowdiagrammen of interactieve diagrammen, bijkomende ondersteuning kunnen bieden bij programmacomprehensie.
+
+Verder kan toekomstig onderzoek zich richten op grotere en realistischere HLASM-programma’s uit productieomgevingen. Binnen deze bachelorproef werd vooral gewerkt met kleinere en vereenvoudigde codefragmenten. In echte legacysystemen zijn programma’s vaak veel groter en complexer opgebouwd, waardoor visualisatie mogelijk nog meer meerwaarde kan bieden.
+
+Samengevat kan gesteld worden dat statische analyse in combinatie met een visuele voorstelling helpt om de structuur van HLASM-programma’s sneller te begrijpen. De ontwikkelde tool ondersteunt het leerproces en maakt de control-flow duidelijker zichtbaar, maar vervangt de manuele analyse van de broncode niet.

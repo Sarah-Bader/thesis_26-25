@@ -25,33 +25,20 @@
 %
 % LET OP! Een samenvatting is GEEN voorwoord!
 
-%%---------- Nederlandse samenvatting -----------------------------------------
-%
-% TODO: Als je je bachelorproef in het Engels schrijft, moet je eerst een
-% Nederlandse samenvatting invoegen. Haal daarvoor onderstaande code uit
-% commentaar.
-% Wie zijn bachelorproef in het Nederlands schrijft, kan dit negeren, de inhoud
-% wordt niet in het document ingevoegd.
-
-%%---------- Samenvatting -----------------------------------------------------
-% De samenvatting in de hoofdtaal van het document
-
 \chapter*{\IfLanguageName{dutch}{Samenvatting}{Abstract}}
 
-Mainframes spelen nog steeds een belangrijke rol in sectoren zoals banken, verzekeringen en luchtvaart. Veel van de software op deze systemen is geschreven in High Level Assembler (HLASM). Deze programma’s zijn vaak moeilijk te begrijpen, zeker voor beginners. Daarnaast is er een tekort aan nieuwe ontwikkelaars, wat het doorgeven van kennis moeilijk maakt.
+Grote sectoren zoals banken, verzekeringsmaatschappijen en de luchtvaartsector gebruiken vandaag nog steeds mainframes. Veel software op deze systemen werd geschreven in High Level Assembler (HLASM). Deze programma’s zijn vaak moeilijk te begrijpen, vooral voor beginnende ontwikkelaars. Daarnaast is er een tekort aan nieuwe ontwikkelaars met kennis van mainframes, waardoor het moeilijker wordt om bestaande kennis en ervaring door te geven aan nieuwe medewerkers.
 
-Deze bachelorproef onderzoekt hoe visualisatie kan helpen bij het begrijpen van de control-flow van HLASM-programma’s. De centrale onderzoeksvraag luidt: “Hoe effectief versnellen statische analyse en Mermaid-diagrammen het leerproces van HLASM bij beginners?”. Het doel van het onderzoek is het ontwikkelen en evalueren van een proof-of-concept (PoC) die HLASM-code omzet naar een visuele voorstelling.
+In deze bachelorproef wordt onderzocht hoe visualisatie kan helpen bij het begrijpen van de control-flow van HLASM-programma’s. De centrale onderzoeksvraag luidt: “Hoe effectief versnellen statische analyse en Mermaid-diagrammen het leerproces van HLASM bij beginners?”. Het doel van het onderzoek is het ontwikkelen en evalueren van een proof-of-concept (PoC) die HLASM-code omzet naar een visuele voorstelling.
 
-Het onderzoek werd uitgevoerd in verschillende stappen. Eerst werd een literatuurstudie gedaan naar mainframes, HLASM en bestaande visualisatietechnieken. Daarna werd HLASM-code geanalyseerd om te bepalen welke onderdelen belangrijk zijn voor de control-flow, zoals labels en sprongen. Op basis daarvan werd een proof-of-concept ontwikkeld als webapplicatie. Deze tool zet HLASM-code via statische analyse om naar een flowchart in Mermaid.js. Tot slot werd de tool getest met vier beginnende gebruikers.
+Het onderzoek werd uitgevoerd in verschillende fasen. Eerst werd een literatuurstudie uitgevoerd rond mainframes, HLASM en bestaande visualisatietechnieken. Daarna werd HLASM-code technisch geanalyseerd om te bepalen welke onderdelen belangrijk zijn voor de control-flow, zoals labels en spronginstructies. Op basis daarvan werd een proof-of-concept ontwikkeld in de vorm van een webapplicatie. Deze tool zet HLASM-code via statische analyse automatisch om naar een flowchart in Mermaid.js. Tot slot werd de tool geëvalueerd met vier beginnende gebruikers zonder voorkennis van HLASM.
 
-Uit de resultaten blijkt dat de visualisatie vooral helpt om sneller een overzicht te krijgen van de structuur van een programma. De deelnemers konden gemakkelijker zien hoe verschillende delen van de code met elkaar verbonden zijn en waar vertakkingen plaatsvinden.
+Uit de resultaten blijkt dat de visualisatie vooral helpt om sneller inzicht te krijgen in de structuur van een programma. De deelnemers konden eenvoudiger zien hoe verschillende delen van de code met elkaar verbonden zijn en waar vertakkingen plaatsvinden.
 
-Tegelijk werd duidelijk dat de tool het begrijpen van de code niet volledig vervangt. Om de werking van het programma correct te begrijpen, blijft het nodig om de code zelf te lezen en te analyseren. De visualisatie werd dus vooral gezien als een hulpmiddel dat het proces ondersteunt.
+Tegelijk werd duidelijk dat de tool het begrijpen van de code niet volledig vervangt. Om de werking van het programma correct te begrijpen, blijft het nodig om de code zelf te lezen en stap voor stap te analyseren. De visualisatie werd daarom vooral gezien als een ondersteunend hulpmiddel tijdens het analyseren van HLASM-code.
 
-Daarnaast bleek dat de meerwaarde van de tool groter is bij grotere programma’s. Bij kleinere codefragmenten is de structuur meestal eenvoudig genoeg om manueel te volgen, waardoor de visualisatie minder toevoegt.
+Daarnaast bleek dat de meerwaarde van de tool groter is bij grotere programma’s. Bij kleinere codefragmenten is de structuur meestal eenvoudig genoeg om manueel te volgen, waardoor de visualisatie minder extra inzicht biedt.
 
-De resultaten tonen aan dat statische analyse in combinatie met een visuele voorstelling een nuttig hulpmiddel kan zijn voor beginnende ontwikkelaars. De ontwikkelde PoC heeft echter beperkingen: slechts een deel van de HLASM-instructies wordt ondersteund en complexe situaties zoals macro’s en indirecte sprongen worden niet meegenomen.
+De resultaten tonen aan dat statische analyse in combinatie met een visuele voorstelling een nuttig hulpmiddel kan zijn voor beginnende ontwikkelaars. De ontwikkelde PoC heeft echter enkele beperkingen. Slechts een deel van de HLASM-instructies wordt ondersteund en complexere situaties, zoals macro’s en indirecte sprongen, worden niet verwerkt.
 
-\newpage
-
-Samenvattend kan gesteld worden dat een eenvoudige visualisatietool helpt om de structuur van HLASM-programma’s sneller te begrijpen. De tool ondersteunt het leerproces, maar vervangt het niet, en is vooral nuttig bij grotere programma’s.
+Samenvattend kan gesteld worden dat een eenvoudige visualisatietool helpt om de structuur van HLASM-programma’s sneller en duidelijker te begrijpen. De tool ondersteunt het leerproces van beginnende ontwikkelaars, maar vervangt de analyse van de broncode niet. Vooral bij grotere programma’s kan de visualisatie helpen om sneller een algemeen overzicht van de control-flow te verkrijgen.

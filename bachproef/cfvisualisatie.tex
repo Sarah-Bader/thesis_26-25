@@ -7,9 +7,17 @@ In HLASM is de programmastructuur niet onmiddellijk zichtbaar in de broncode. De
 
 De visualisatie wordt gerealiseerd in de vorm van een webapplicatie. Dit maakt de analyse en visualisatie laagdrempelig en interactief, zonder bijkomende installatievereisten. De gebruiker kan HLASM-code invoeren in de browser, waarna automatisch een control-flowdiagram wordt gegenereerd.
 
+De keuze voor een webapplicatie heeft verschillende voordelen. De gebruiker hoeft geen software lokaal te installeren en kan de tool onmiddellijk gebruiken via een browser. Hierdoor blijft de toepassing eenvoudig toegankelijk voor studenten en beginnende ontwikkelaars die snel inzicht willen krijgen in HLASM-code.
+
+Daarnaast maakt een webomgeving het mogelijk om de visualisatie onmiddellijk bij te werken wanneer de broncode verandert. De gebruiker krijgt daardoor directe feedback over de structuur van het programma. Dit ondersteunt het leerproces, omdat wijzigingen in de code onmiddellijk zichtbaar worden in het diagram.
+
+De focus van deze visualisatie ligt niet op het volledig analyseren van de semantiek van het programma, maar op het zichtbaar maken van de globale structuur van de uitvoering. De nadruk ligt dus op het herkennen van labels, sprongen en mogelijke uitvoeringspaden binnen het programma.
+
 \section{Requirements}
 
 Voor het ontwikkelen van een proof-of-concept worden zowel functionele als niet-functionele vereisten opgesteld. Deze vereisten bepalen welke onderdelen van HLASM-code worden geanalyseerd en hoe de visualisatie wordt opgebouwd.
+
+Omdat het onderzoek gericht is op een Proof-of-Concept, werd bewust gekozen voor een beperkte en haalbare scope. De implementatie focust enkel op de onderdelen van HLASM die rechtstreeks belangrijk zijn voor de control-flow van een programma.
 
 \subsection{Functionele vereisten}
 
@@ -17,10 +25,23 @@ Voor de PoC zijn de volgende functionele vereisten gedefinieerd:
 
 \begin{itemize}
     \item Detectie van labels in de broncode, zodat sprongdoelen geïdentificeerd kunnen worden.
-    \item Detectie van vertakkingsinstructies die de control-flow beïnvloeden, waarondedr zowel conditionele als onvoorwaardelijke sprongen.
+    
+    \item Detectie van vertakkingsinstructies die de control-flow beïnvloeden, waaronder zowel conditionele als onvoorwaardelijke sprongen.
+    
     \item Correcte mapping van labels naar knooppunten (nodes) in de control-flowgrafiek.
+    
     \item Correcte mapping van sprongen naar verbindingen tussen knooppunten.
+    
+    \item Ondersteuning voor zowel klassieke B-instructies als relative branch-instructies zoals de J-instructies.
+    
+    \item Automatische generatie van Mermaid.js-syntax op basis van de geanalyseerde HLASM-code.
+    
+    \item Visuele voorstelling van conditionele vertakkingen met meerdere mogelijke uitvoeringspaden.
 \end{itemize}
+
+Deze vereisten vormen de basisfunctionaliteit van de tool. Zonder correcte detectie van labels en sprongen kan geen betrouwbare control-flowgrafiek opgebouwd worden.
+
+Daarnaast werd bewust gekozen om de implementatie eenvoudig te houden. Het doel van de tool is niet om een volledige compiler of debugger te vervangen, maar om een snelle visuele voorstelling van de programmastructuur te geven.
 
 \subsection{Niet-functionele vereisten}
 
@@ -35,23 +56,37 @@ Naast de functionele vereisten zijn er ook niet-functionele vereisten opgesteld:
     
     \item Toegankelijkheid: de toepassing wordt aangeboden als webapplicatie, zodat deze onmiddellijk bruikbaar is via een browser zonder installatie.
     
-    \item Beperkingen: de implementatie richt zich op een afgebakende subset van HLASM-instructies. 
+    \item Performantie: de analyse moet snel uitgevoerd kunnen worden zodat de gebruiker onmiddellijk feedback krijgt tijdens het invoeren van code.
     
+    \item Eenvoud: de gebruikersinterface moet beperkt en overzichtelijk blijven zodat de focus op de visualisatie ligt.
+    
+    \item Beperkingen: de implementatie richt zich op een afgebakende subset van HLASM-instructies. 
 \end{itemize}
 
+De leesbaarheid van het diagram is hierbij belangrijk. Een te complexe of overvolle visualisatie kan opnieuw verwarrend worden voor beginnende ontwikkelaars. Daarom werd gekozen voor eenvoudige flowcharts waarbij enkel de belangrijkste control-flowstructuren zichtbaar zijn.
 
 \section{Ontwerp}
 
 Het ontwerp van de visualisatietool bestaat uit een vertaling van HLASM-broncode naar een grafische representatie van de control-flow. Deze representatie wordt getoond als een flowchart.
 
-De implementatie gebeurt als een webapplicatie. De logica wordt geimplementeerd via JavaScript. Hierdoor blijft de toepassing eenvoudig en onafhankelijk van externe systemen.
+De implementatie gebeurt als een webapplicatie. De logica wordt geïmplementeerd via JavaScript. Hierdoor blijft de toepassing eenvoudig en onafhankelijk van externe systemen.
+
+JavaScript is hiervoor geschikt omdat de taal goed integreert met webtechnologieën en eenvoudig gebruikt kan worden voor tekstverwerking en dynamische visualisatie. Daarnaast kan Mermaid.js rechtstreeks binnen de browser gerenderd worden.
 
 De opbouw van de flowchart gebeurt in verschillende stappen:
 
 \begin{itemize}
     \item De ingevoerde broncode wordt opgesplitst in individuele instructies.
+    
     \item Per instructie worden het label, de mnemonic en de operanden geïdentificeerd op basis van de kolomgebaseerde structuur.
+    
     \item Alle labels worden verzameld en gekoppeld aan hun positie in de code.
+    
+    \item Branch-instructies worden gedetecteerd en gekoppeld aan hun doeladres.
+    
+    \item Instructies worden gegroepeerd in logische basisblokken.
+    
+    \item De gevonden structuur wordt omgezet naar Mermaid.js-syntax.
 \end{itemize}
 
 \newpage
@@ -60,8 +95,24 @@ Hierbij wordt onderscheid gemaakt tussen expliciete en impliciete control-flow:
 
 \begin{itemize}
     \item \textbf{Expliciete control-flow}: veroorzaakt door branch-instructies die naar een label springen.
+    
     \item \textbf{Impliciete control-flow}: de standaard sequentiële uitvoering naar de volgende instructie.
 \end{itemize}
+
+Bij expliciete control-flow wordt de normale uitvoering van het programma onderbroken door een spronginstructie. Hierdoor kan de uitvoering verdergaan op een andere plaats in het programma. Dit zorgt voor vertakkingen binnen de flowchart.
+
+Bij impliciete control-flow verloopt de uitvoering gewoon van de ene instructie naar de volgende instructie in de broncode. Dit gebeurt automatisch wanneer geen branch-instructie aanwezig is.
+
+Om de control-flow overzichtelijk weer te geven, worden instructies gegroepeerd in basisblokken. Een basisblok bevat een reeks instructies die zonder onderbreking na elkaar uitgevoerd worden. Hierdoor hoeft niet elke individuele instructie als aparte node weergegeven te worden, wat het diagram eenvoudiger leesbaar maakt.
+
+Een nieuw basisblok start wanneer:
+\begin{itemize}
+    \item een label voorkomt,
+    \item een branch-instructie voorkomt,
+    \item of het einde van het programma bereikt wordt.
+\end{itemize}
+
+Door deze aanpak blijft de visualisatie overzichtelijk, zelfs wanneer het programma meerdere vertakkingen bevat.
 
 \subsection{Mapping van HLASM naar Mermaid.js}
 
@@ -82,6 +133,8 @@ Om de control-flowgrafiek visueel weer te geven, wordt gebruik gemaakt van Merma
         \hline
         Conditionele sprong & BE, BNE, BH, BL & Vertakkende edge met conditie \\
         \hline
+        Relative branching & J, JE, JNE & Relatieve edge naar doelnode \\
+        \hline
         Programma start & CSECT, START & Entry node \\
         \hline
         Programma einde & END & Eindnode \\
@@ -95,5 +148,12 @@ Bij conditionele sprongen ontstaan meerdere mogelijke paden. In de visualisatie 
 
 Sequentiële instructies worden impliciet verbonden met de volgende instructie in de code, tenzij deze onderbroken worden door een spronginstructie.
 
+Relative branch-instructies worden op dezelfde manier weergegeven als gewone sprongen. Hoewel deze instructies intern werken met een relatieve offset ten opzichte van de huidige instructiepositie, blijft voor de visualisatie vooral het uiteindelijke sprongdoel belangrijk.
+
 Door deze mapping toe te passen kan de structuur van een HLASM-programma worden weergegeven als een flowchart, waarbij de nadruk ligt op de control-flow.
 
+De keuze voor Mermaid.js biedt hierbij een bijkomend voordeel. Omdat Mermaid.js werkt met tekstuele syntax, blijft de gegenereerde output eenvoudig leesbaar en aanpasbaar. Gebruikers kunnen de gegenereerde syntax later eventueel uitbreiden of integreren in documentatie.
+
+Daarnaast zorgt Mermaid.js ervoor dat de visualisatie automatisch gerenderd kan worden binnen de browser. Hierdoor hoeft geen aparte grafische engine ontwikkeld te worden binnen de Proof-of-Concept.
+
+De uiteindelijke visualisatie vormt dus een combinatie van statische analyse en eenvoudige grafische representatie. Het diagram toont niet alle details van het programma, maar geeft wel snel inzicht in de globale structuur en mogelijke uitvoeringspaden van de HLASM-code.
